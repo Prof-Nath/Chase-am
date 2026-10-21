@@ -1,0 +1,32 @@
+{
+  "apk": "CHASE-AM-1.0-Beta3-debug.apk",
+  "bytes": 9825728,
+  "sha256": "bf89cb858958e23c5076e069b8d3940cb352b5129042528044bef9de9ae0a871",
+  "package": "com.theblues.chaseam.debug",
+  "version_code": 12,
+  "version_name": "1.0-private-beta.3",
+  "minimum_sdk": 26,
+  "target_sdk": 35,
+  "debug_signature_verified": true,
+  "zipalign_verified": true,
+  "permissions": [],
+  "asset_matches_current_3d_build": true,
+  "embedded_html_sha256": "753beda6c51efd8e74f4d70d17a3db7f48ed321ad4aed58f48884e04e9a0992b",
+  "embedded_characters": [
+    "Grab3D hero",
+    "Grab3D crowd"
+  ],
+  "embedded_music": [
+    "unity-explore.wav",
+    "unity-chase.wav"
+  ],
+  "external_script_or_stylesheet_dependencies": false,
+  "apk_crc_passed": true,
+  "offline_packaging_verified": true,
+  "physical_install_tested": false,
+  "graphical_gameplay_tested": false,
+  "phone_performance_tested": false,
+  "online_multiplayer_in_apk": false,
+  "build_method": "Gradle 8.11.1 / AGP 8.9.2 / Android SDK 35 / JDK 17",
+  "certificate_sha256": "4dd955d48fa94b3784357e7b7cccb738ccba0689a1e32a6769b25b87ce94d1d0"
+}

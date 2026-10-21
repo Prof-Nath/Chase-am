@@ -1,0 +1,161 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> chase-am-first-chase@1.0.0-team-prototype.1 test:all
+> npm test && npm run test:3d
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> chase-am-first-chase@1.0.0-team-prototype.1 test
+> node tests/smoke.test.cjs && node tests/package.test.cjs && node tests/android-source.test.cjs
+
+PASS: frame rendering runs; both solo roles initialize
+PASS: 3-second countdown freezes actors and timer
+PASS: head start freezes chaser player while AI runner escapes
+PASS: runner can move during head start; pursuit begins afterwards
+PASS: timer formats minute boundary without :60
+PASS: movement substeps cannot tunnel through wall; slides alongside it
+PASS: navigation enters and exits Sabi Mart through real doorway
+PASS: pause, blur and lost touch capture release held controls
+PASS: disguise lasts 20s unseen; witnessed changes never erase recognition
+PASS: blend suppresses distant vision; close-range detection and sprint noise remain
+PASS: capture and timeout yield correct outcomes for both roles; rematch resets
+PASS: 22 NPCs spawn legally and remain out of walls over seeded simulations
+PASS: sponsor inventory contains fictional unapproved demo only
+PASS: second pointer cannot steal joystick; unrelated sprint release is ignored
+PASS: blending in plain sight retains recognition; cover breaks it
+PASS: recognized disguise is burned rather than becoming reusable camouflage
+PASS: static world bitmap is built once and reused across frames and resize
+PASS: rotation clears held joystick, sprint and keyboard input
+PASS: sprint exhaustion locks boosts until quarter stamina returns
+PASS: runner AI keeps sight memory then forgets, without hidden player coordinates
+PASS: runner AI sprint stamina drains and recovers with exhaustion lock
+PASS: diagonal movement has the same speed as movement along one axis
+22 test groups passed. DOM/Canvas mocked: not real-browser or physical-device verification.
+PASS: standalone has embedded assets, its actual script initializes/starts/pauses, four viewport sizes update Canvas dimensions, hosted assets match source. DOM/Canvas mocked; no visual/mobile-device claim.
+PASS: Android packaging asset exactly matches standalone build; manifest declares no permissions. Source/asset checks only: Android compilation, installation and WebView behavior unverified.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> chase-am-first-chase@1.0.0-team-prototype.1 test:3d
+> node --test prototype-3d/tests/*.test.mjs
+
+✔ pause cannot be undone by an older pending audio resume (1.853985ms)
+✔ a stale rejected resume cannot disable a newer successful resume (0.407419ms)
+✔ original PCM effects are deterministic, finite, non-silent and below clipping (22.957123ms)
+✔ unavailable browser audio degrades without throwing or blocking gameplay (0.492334ms)
+✔ audio scheduling is bounded; pause, mute and replay reuse one context and stop voices (25.129156ms)
+✔ stationary player has no footsteps; movement produces step buffers; music can be disabled (2.314733ms)
+✔ Safe Zone entry/expiry schedule cues with music off and pause still stops all voices (0.602616ms)
+BJS - [20:41:58]: Babylon.js v9.31.0 - Null engine
+BJS - [20:41:58]: Babylon.js v9.31.0 - Null engine
+{"artStage":"interim-human","vertices":57681,"meshes":317,"labels":false,"physicalPerformanceVerified":false}
+BJS - [20:41:59]: Babylon.js v9.31.0 - Null engine
+✔ outfits visibly change only player clothing and replay resets pose and clothes without mesh growth (405.327255ms)
+✔ interim human geometry has believable scale, articulated knees/elbows and a bounded scene budget (376.254043ms)
+✔ running bends knees more than walking and paused characters retain their pose (228.25444ms)
+BJS - [20:41:58]: Babylon.js v9.31.0 - Null engine
+BJS - [20:41:59]: Babylon.js v9.31.0 - Null engine
+BJS - [20:42:00]: Babylon.js v9.31.0 - Null engine
+✔ clothed candidate and crowd LOD import native skeletons with bounded embedded geometry (530.05653ms)
+✔ native gait sampling grounds shoes in world space and pause freezes the pose (1215.918463ms)
+✔ disguise changes garment material without tinting skin; crowd skeletons remain independent (210.411231ms)
+✔ changing is contextual, timed, cancellable and blocked during countdown/menu (2.24433ms)
+✔ an unseen change preserves last-known search memory and does not pause the clock (16.954883ms)
+✔ a witnessed change is recognized; changing never stops pursuit or capture (5.595537ms)
+✔ unrecognized clothes protect only while blending in a visible crowd; close inspection burns them (0.462891ms)
+✔ outfits do not hide a runner in plain sight or erase existing recognition (8.836432ms)
+✔ sprint hearing through walls gives an occasional coarse legal search point (1.955925ms)
+✔ witnessing is latched through a broken sightline and known outfits cannot be recycled (18.494923ms)
+✔ expanded district destinations are connected beyond the original navigation grid (38.905381ms)
+✔ hiding zones have legal reachable centres and courtyard gates remain open (22.812436ms)
+✔ new perimeter and roadside objects stop movement (0.424303ms)
+✔ head start keeps moving runner inside initial chaser sensing range and pursuit begins (10.745749ms)
+✔ default run, sprint and blocked motion report actual speed (0.616376ms)
+✔ feedback suppresses alerts in head start/exploration and never exposes coordinates (0.464553ms)
+✔ two parked keke have legal approaches near spawn and the junction (0.257649ms)
+✔ resolution profiles keep the original Low budget and resize without changing gameplay or character (0.968313ms)
+✔ joystick, sprint and camera drag track independent fingers (1.765757ms)
+✔ second joystick finger cannot steal ownership; cancellation clears it (0.206574ms)
+✔ resize releases movement, sprint and camera drag (0.201886ms)
+BJS - [20:41:58]: Babylon.js v9.31.0 - Null engine
+BJS - [20:42:00]: Babylon.js v9.31.0 - Null engine
+BJS - [20:42:00]: Babylon.js v9.31.0 - Null engine
+BJS - [20:42:01]: Babylon.js v9.31.0 - Null engine
+BJS - [20:42:01]: Babylon.js v9.31.0 - Null engine
+BJS - [20:42:02]: Babylon.js v9.31.0 - Null engine
+{"mode":"duo","meshes":346,"vertices":61886,"labels":false,"physicalPerformanceVerified":false}
+BJS - [20:42:03]: Babylon.js v9.31.0 - Null engine
+BJS - [20:42:03]: Babylon.js v9.31.0 - Null engine
+BJS - [20:42:04]: Babylon.js v9.31.0 - Null engine
+✔ actual main script starts exploration, moves, pauses/resumes and restarts without audio support (1088.974849ms)
+✔ actual main script completes capture and replay in solo Runner mode (573.541398ms)
+✔ actual touch handlers move and sprint simultaneously, rotate camera and release cleanly (406.466314ms)
+✔ actual UI reaches outfit point, changes visible clothing, then resets on replay (904.994492ms)
+✔ Safe Chase UI enters protection, displays its countdown and preserves paused reserve (902.096502ms)
+✔ two-chaser UI renders two actors, resets without mesh growth and keeps Classic selectable (520.15031ms)
+✔ graphics loss pauses the actual app and blocks replay/resume until restoration (326.447426ms)
+✔ actual team menu starts 2v2 and 3v3, reuses actors, pauses and returns to preserved solo (677.470887ms)
+✔ native back pauses, returns paused/finished rounds to menu and leaves menu exit to Android (642.560265ms)
+✔ experimental two-chaser round can finish with finite stamina and legal movement (560.15289ms)
+✔ both difficulties capture an idle runner; rematch restores timer, clothing and identity (9.843112ms)
+✔ a scripted runner completes full-duration rounds using streets and finite sprint stamina (464.783295ms)
+✔ thin poles no longer flicker recognition while structural walls still block sight (0.254214ms)
+✔ cached static edges preserve exact previous routes, corner clearance and unreachable results (521.215262ms)
+✔ shopper, commuter and resident routines use reachable routes and remain out of walls (346.607701ms)
+✔ countdown, pause and outcomes freeze population without spawning new actors (1.346099ms)
+BJS - [20:41:58]: Babylon.js v9.31.0 - Null engine
+{"heroAssetBytes":1298072,"heroVertices":9247,"activeSceneVertices":60288,"residentMeshes":356,"residentVertices":71133,"graphicalVerification":false}
+BJS - [20:41:59]: Babylon.js v9.31.0 - Null engine
+BJS - [20:42:00]: Babylon.js v9.31.0 - Null engine
+BJS - [20:42:00]: Babylon.js v9.31.0 - Null engine
+BJS - [20:42:00]: Babylon.js v9.31.0 - Null engine
+BJS - [20:42:01]: Babylon.js v9.31.0 - Null engine
+{"teamMode":"3v3","residentMeshes":441,"residentVertices":83358,"physicalPerformanceVerified":false}
+✔ embedded CC0 hero imports a real skin, fingers, five clips and bounded geometry (466.27577ms)
+✔ skinned idle/walk/jog/sprint change bones, pause freezes and corrected feet stay near the floor (1168.607926ms)
+✔ rigged clothes and badge follow disguise, replay and selectable lightweight fallback (141.591336ms)
+✔ broken asset rejects cleanly while original playable character survives (143.977831ms)
+✔ GLB is self-contained, keeps texture sizes bounded and has normalized skin weights (3.682504ms)
+✔ sole correction always skins original vertices rather than accumulating deformation (182.994786ms)
+✔ 3v3 pool retains one skinned hero and reuses bounded lightweight teammate/opponent geometry (145.865671ms)
+✔ camera-relative movement normalizes diagonals (0.857ms)
+✔ wall collision prevents tunnelling and slides (1.261064ms)
+✔ path routes around buildings and through the shop door (12.694475ms)
+✔ countdown and runner head start hold the chaser (1.362534ms)
+✔ AI captures stationary runner in full simulation (8.37943ms)
+✔ timer survival wins without hidden-coordinate tracking (2.408171ms)
+✔ walls break recognition and search expires (10.944552ms)
+✔ exploration does not capture or count down match time (0.493886ms)
+✔ corner escape does not turn back through the visible pursuer for a distant safe destination (41.220545ms)
+✔ AI does not stop for an outfit change while it remembers an active nearby pursuit (14.628188ms)
+✔ moving invisible opponents does not update a Runner decision or its remembered threat (29.785161ms)
+✔ a newly visible threat cancels an unfinished AI outfit change without granting cover (7.334194ms)
+✔ protected AI rests at a camped exit but must select an exit before protection runs out (1.847957ms)
+✔ close-threat escape planning is bounded instead of rebuilding a plan every frame (8.284219ms)
+✔ Safe Zones are reachable, rotate, notify near entry and leave classic hiding unprotected (8.466529ms)
+✔ protected contact cannot capture; rest restores stamina while the round timer still runs (5.829011ms)
+✔ stay expires, egress ends, idle re-entry is forbidden and capture resumes (4.1284ms)
+✔ two visits cannot refill finite protection; no infinite match or paused clock exploit (3.415061ms)
+✔ two chasers hold independent hidden memories and report only actual sightings (18.56166ms)
+✔ either opponent can tag and both navigate without walking through the district (73.316625ms)
+✔ room formats support 2, 4 and 6 humans without forcing six; team/rescue contracts terminate (0.820266ms)
+BJS - [20:41:59]: Babylon.js v9.31.0 - Null engine
+{"engine":"Babylon NullEngine","meshes":317,"vertices":57681,"graphicalPixelsVerified":false}
+✔ real Babylon scene contains volumetric geometry, actor rig and obstructed follow camera (409.695086ms)
+{"mode":"2v2","outcome":"runners","timeRemaining":0,"tags":1,"humanBalanceVerified":false}
+{"mode":"3v3","outcome":"runners","timeRemaining":0,"tags":2,"humanBalanceVerified":false}
+✔ offline formats have bounded independent runners, chasers, memories and per-player reserves (3.126327ms)
+✔ individual tags are tracked and only all-out or timeout ends a survival team round (14.2425ms)
+✔ chaser searches use independent legal sightings and coarse radio, not hidden runner coordinates (11.472327ms)
+✔ team Safe Zones recover stamina and spend independent budgets without stopping the match clock (17.180059ms)
+✔ optional rescue needs a risky three-second hold, preserves reserves and cannot repeat forever (19.065792ms)
+✔ AI runners and all chasers navigate legally through a complete bounded team round (2059.590297ms)
+✔ friendly rescue hints provide approximate direction and a finite timer without enemy coordinates (0.546834ms)
+✔ rescue progress cannot transfer between detained teammates (9.479627ms)
+ℹ tests 84
+ℹ suites 0
+ℹ pass 84
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6864.676003

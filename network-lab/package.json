@@ -1,0 +1,7 @@
+{
+  "name":"chase-am-isolated-room-lab",
+  "private":true,
+  "type":"module",
+  "scripts":{"test":"node --test room.test.ts"},
+  "dependencies":{"@colyseus/core":"0.18.19","@colyseus/ws-transport":"0.18.4","@colyseus/sdk":"0.18.5"}
+}

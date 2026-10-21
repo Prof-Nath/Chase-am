@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.theblues.chaseam'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.theblues.chaseam.debug'
+        minSdk 26
+        targetSdk 35
+        versionCode 13
+        versionName '1.0-private-beta.4-repair'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+}

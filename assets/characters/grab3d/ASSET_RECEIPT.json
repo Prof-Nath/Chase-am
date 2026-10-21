@@ -1,0 +1,27 @@
+{
+  "publisher": "Grab3D",
+  "modelPage": "https://grab3d.com/models/characters/man/",
+  "download": "https://grab3d.com/dl/man-rigged/man-rigged.glb",
+  "licenseEvidence": "https://grab3d.com/dl/man/LICENSE.txt",
+  "manifestEvidence": "https://grab3d.com/dl/man/manifest.json",
+  "license": "CC0-1.0",
+  "origin": "Publisher discloses AI-assisted Meshy base, cleaned in Blender. Not original commissioned Nigerian art.",
+  "sourceSHA256": "c41f2bfc62b03a8dd8fbae37d201d4c73bba3806678984c6895f59a7cbf22c4f",
+  "sourceBytes": 13051272,
+  "derivatives": {
+    "hero": {
+      "bytes": 3003724,
+      "sha256": "17fe9a0288b19b0d4c6c3c3cbfbf7b002958bc88e9f7760dceac49cc462121c3",
+      "triangles": 26033,
+      "textureSize": 1024,
+      "bones": 54
+    },
+    "crowd": {
+      "bytes": 866872,
+      "sha256": "47bd6ec59bec4bb4ab796e6932df570cbdd7021611e8e446f302423e6a53487d",
+      "triangles": 7998,
+      "textureSize": 512,
+      "bones": 54
+    }
+  }
+}

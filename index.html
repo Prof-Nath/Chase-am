@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#10212b">
+  <meta name="description" content="CHASE AM! - first playable Nigerian neighbourhood chase game prototype by THE BLUES">
+  <title>CHASE AM! · First Chase</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="game" aria-label="CHASE AM game world">Your browser needs Canvas support.</canvas>
+    <div id="countdown" class="countdown" aria-live="assertive" hidden>3</div>
+    <div class="ambient-vignette"></div>
+    <section class="hud" id="hud" hidden>
+      <div class="top-left">
+        <div class="hud-brand"><span class="brand-mark">↗</span> CHASE <em>AM!</em></div>
+        <div class="hud-details"><span id="mode-label">RUNNER · SOLO</span><span class="divider-dot">•</span><span id="score-label">0000 PTS</span></div>
+      </div>
+      <div class="timer-group"><span class="overline">TIME LEFT</span><strong id="time-label">02:30</strong></div>
+      <div class="hud-right"><button type="button" class="icon-btn" id="pause-btn" aria-label="Pause game">Ⅱ</button></div>
+      <div id="proximity" class="proximity" role="status" aria-live="polite"><span class="signal">◉</span><span id="proximity-text">STREET CLEAR</span></div>
+      <div class="stamina"><div class="stamina-label"><span id="stamina-title">SPRINT</span><span id="stamina-value">100%</span></div><div class="stamina-track"><div id="stamina-bar"></div></div></div>
+      <div class="tactic" id="tactic-label"></div>
+      <div class="context" id="context-label">Get to the market and lose the chaser.</div>
+    </section>
+    <div id="joystick" class="joystick" hidden><div id="stick" class="joystick-stick"></div></div>
+    <div class="actions" id="actions" hidden>
+      <button type="button" id="sprint-btn" aria-pressed="false" class="action main-action"><span class="action-symbol">➜</span><span>SPRINT</span></button>
+      <button type="button" id="hide-btn" aria-pressed="false" class="action"><span class="action-symbol">◈</span><span>BLEND</span></button>
+      <button type="button" id="disguise-btn" class="action"><span class="action-symbol">◩</span><span>CHANGE</span></button>
+      <button type="button" id="interact-btn" class="action"><span class="action-symbol">⌂</span><span>VISIT</span></button>
+    </div>
+    <div class="bottom-note" id="bottom-note" hidden>WASD/ARROWS · SHIFT SPRINT · SPACE BLEND · E CHANGE · F VISIT</div>
+
+    <section id="menu" class="overlay">
+      <div class="menu-shell">
+        <div class="menu-top"><span class="pill">THE BLUES · GAME LAB</span><span class="pill outline">PROTOTYPE 0.4</span></div>
+        <div class="menu-art"><div class="art-orbit"></div><div class="art-chaser">⌖</div><div class="art-runner">➜</div><div class="art-road"></div></div>
+        <h1>CHASE <span>AM!</span></h1>
+        <p class="tagline">Catch Me If You Fit!</p>
+        <p class="intro">Run through the neighbourhood. Disappear into crowds. Change your drip. Don't get caught.</p>
+        <p class="choice-label">CHOOSE YOUR ROLE</p>
+        <div class="role-grid"><button type="button" class="role selected" id="runner-role" aria-pressed="true" data-role="runner"><b>↗</b><strong>RUNNER</strong><small>Escape the seeker</small></button><button type="button" class="role" id="chaser-role" aria-pressed="false" data-role="chaser"><b>◎</b><strong>CHASER</strong><small>Find the runner</small></button></div>
+        <button type="button" id="start-btn" class="primary">START SOLO CHASE <span>→</span></button>
+        <div class="menu-foot"><span>● Works offline</span><span>● Keyboard + touch</span><span>● AI opponent</span></div>
+        <p class="disclaimer">Prototype only. All store brands shown are fictional. Online multiplayer and real adverts are not active.</p>
+      </div>
+    </section>
+    <section id="modal" class="overlay smaller hidden"><div class="dialog"><div id="modal-icon" class="dialog-icon">✦</div><p class="eyebrow" id="modal-kicker">THE CHASE</p><h2 id="modal-title">PAUSED</h2><p id="modal-body"></p><div class="dialog-actions"><button type="button" id="modal-primary" class="primary">RESUME</button><button type="button" id="modal-secondary" class="secondary">MAIN MENU</button></div></div></section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1620 @@
+{
+  "source_checkpoint": "e7507b3720d417d5f8217a805ac2d3c014673877",
+  "native_files": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56ac2333e0326452908fe8a8b7303e79b8f3cdb0",
+      "size": 256,
+      "sha256": "cab67acbe9fb0c681fc4faee4b3497fd1e526691f27a4d91b1681be4851b98b9",
+      "text": true
+    },
+    {
+      "path": ".openai/hosting.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b909f15f67e814f4230feb09500d40c96f5adaf3",
+      "size": 106,
+      "sha256": "4f3a816d2faba8f1cbd28215919f9d30ef7cc68873f93d8cff7eea7d3fa8d1eb",
+      "text": true
+    },
+    {
+      "path": "Build-Android-Beta.cmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5de84b31b672199d4966875214c808e0682bcc87",
+      "size": 293,
+      "sha256": "c0ae40bfdf136b9e265a1492f6fbeda8d8fbbc0ec583b617beee7c1cbe7fc77d",
+      "text": true
+    },
+    {
+      "path": "CONTINUE_WORK.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56a2fd5ec028f9936ea0a615ca9016814d088372",
+      "size": 5140,
+      "sha256": "fb448727e6f1d83eb60088e76f7d6ca29a8aba4e29a2d15efcb8be52f819f3da",
+      "text": true
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d406ebf0cce6ecfe1dcd963a1c84f2147205fbc1",
+      "size": 8146,
+      "sha256": "4c7300ad875fc42701f6fdeacc30a5d1995a3e0b1d90c1414a085e797b6ce9a2",
+      "text": true
+    },
+    {
+      "path": "START-WINDOWS.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa1c2088cc643bc3f90c8608dd2c0fee72af2926",
+      "size": 51,
+      "sha256": "07a27d25bde29032017386e95b38c34aac7e58bbf3f8f3b81105441af8330506",
+      "text": true
+    },
+    {
+      "path": "Start-Connected-Test.cmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45632d131332f4371a7770798b218ba1ee8b6551",
+      "size": 556,
+      "sha256": "e4dcb416520e72d09de3a3bbca6be66d253c248464c7583eace7ec0632e015fd",
+      "text": true
+    },
+    {
+      "path": "Start-Phone-Test.cmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bc48d8509dc21c275384251d62f0dd17c5bc7dc",
+      "size": 62,
+      "sha256": "30455de5154d22379f4d22be6b617e8240e9ea56bb6406e6821abb260f819c7c",
+      "text": true
+    },
+    {
+      "path": "WORK_HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74d68060bd5623a0b823b885dbefc8d28fc39a09",
+      "size": 4602,
+      "sha256": "35ddcd24e64a73cd3e9f8a38e76ac8dc92cb83221e5ce92528abc5c1b110a87e",
+      "text": true
+    },
+    {
+      "path": "android/app/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "693fe7935688a26cb0fac64edc1e17a9076c078d",
+      "size": 488,
+      "sha256": "1eac87bc3e877d2219bc4e327291a64f02f26c1683da27eecbe5e7aab464987a",
+      "text": true
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e17e579760bbb27c4f39ea584e27ac9d8aff325",
+      "size": 846,
+      "sha256": "accce31eec5bc34cc776bfc7a02abeb8a15b1a139330fc9a937dd37660cb6d1e",
+      "text": true
+    },
+    {
+      "path": "android/app/src/main/java/com/theblues/chaseam/MainActivity.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bcc9b84bed2284fcee3d900f815c2a17ba437d2",
+      "size": 10334,
+      "sha256": "bfa9cf893b982f9787de3a941db88b9a0352082d602ad05990651b8f32ca349a",
+      "text": true
+    },
+    {
+      "path": "android/app/src/main/res/values/styles.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9953929fe1125e0973ba07e62c51c1ebd97c6c1c",
+      "size": 461,
+      "sha256": "7abaab7ca2a0ff47da98ed794ff3ae5d2bc1fd831bb1ccbf76c41ad261633213",
+      "text": true
+    },
+    {
+      "path": "android/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccfe716be26540803e3d162c8fdbd6921ef45d81",
+      "size": 73,
+      "sha256": "4b08d3c261d317db5e5a5f7fa8ade50f361690e3b03fa86ee69a678f2a4b3a37",
+      "text": true
+    },
+    {
+      "path": "android/gradle.properties",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c6e577a7efb284ab5d5657024eefcca8ebfe95a",
+      "size": 101,
+      "sha256": "ba45c65d42a1ee37e65e983eff28087fdb809ae64348e9e660d485c49f6b60ad",
+      "text": true
+    },
+    {
+      "path": "android/gradle/GRADLE-LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7cf0e053a08e1d98601c657ad95b161142b56fd4",
+      "size": 23622,
+      "sha256": "9536d88ea948603d18e232a13f5958d67807cd80828036b082bff171d2cf0703",
+      "text": true
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.jar",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4b76b9530d66f5e68d973ea569d8e19de379189",
+      "size": 43583,
+      "sha256": "2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046",
+      "text": false
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb1a55be0e150907b4442736a9f121cb6de6f2bd",
+      "size": 340,
+      "sha256": "fe90ff0d9944879f591a8c37b6dbaf5046d1051ccbb6b26b22081692c321f432",
+      "text": true
+    },
+    {
+      "path": "android/gradlew",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "f5feea6d6b116baaca5a2642d4d9fa1f47d574a7",
+      "size": 8762,
+      "sha256": "a3648413b47ef77af21d5ebc36c687c7d103aaef3e17f33de7d4f080a6f300a3",
+      "text": true
+    },
+    {
+      "path": "android/gradlew.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b42019c7915b971238526075306ffba3b666dd5",
+      "size": 2966,
+      "sha256": "57931b17dd228e5c24dac90e815d0bf82477e831a4618dfab4136f5446b42a9f",
+      "text": true
+    },
+    {
+      "path": "android/settings.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34e9745f9f948d4280bd26f19a09ab4709dc0dde",
+      "size": 290,
+      "sha256": "f9875bfe0dcb511b289901ea6753ab5ba093e8f9ae684fd684fe7927995d3d5b",
+      "text": true
+    },
+    {
+      "path": "assets/audio/COMPOSITION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d4814f237d345b6b725a81ce9327b7aabac1498",
+      "size": 896,
+      "sha256": "1b2f9f91ba84e5fffe173bc3bfc0730eaf61e60731ee779c1ed071a27839687d",
+      "text": true
+    },
+    {
+      "path": "assets/audio/unity-chase.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a1fabf4d5711e8160151167659ab2c15844837f",
+      "size": 2688044,
+      "sha256": "5f55e427141126d5be77fd65513b0c52731d969dd511376160085a90b9ed96ce",
+      "text": false
+    },
+    {
+      "path": "assets/audio/unity-explore.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60959699cdee7a46c250f16fa20f72a56cd7076b",
+      "size": 3603104,
+      "sha256": "be7afc0318a48831e8b0aa88680479d6946afb9277e3a221b3bd040855db7b84",
+      "text": false
+    },
+    {
+      "path": "assets/characters/grab3d/ASSET_RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a2894082d16e29c5049835b5211f23a6dfebcb4",
+      "size": 957,
+      "sha256": "aac4ec70d1f4d911771036462d73486c1728d1a27ed692dd5de13b8fa4672732",
+      "text": true
+    },
+    {
+      "path": "assets/characters/grab3d/LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddce288183040051874aadcdc5a902945950ab0d",
+      "size": 665,
+      "sha256": "a15412842aa03ed7746551767e80808a9303edbbca02a06cfbcf354dfbd0ad27",
+      "text": true
+    },
+    {
+      "path": "assets/characters/grab3d/crowd.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcd65ffa3de379afcbf783eff346f7cd11fd0c6b",
+      "size": 866872,
+      "sha256": "47bd6ec59bec4bb4ab796e6932df570cbdd7021611e8e446f302423e6a53487d",
+      "text": false
+    },
+    {
+      "path": "assets/characters/grab3d/hero.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74ae82d55ab27df203e1586ae38356d8c66eeb7f",
+      "size": 3003724,
+      "sha256": "17fe9a0288b19b0d4c6c3c3cbfbf7b002958bc88e9f7760dceac49cc462121c3",
+      "text": false
+    },
+    {
+      "path": "assets/characters/grab3d/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59daf7d93195732c701de8fc1e8f88d40c3381c0",
+      "size": 1055,
+      "sha256": "f237e2f3964df49be319b45053a5f643f8054aba09776b317a7ea3d5d5e31a37",
+      "text": true
+    },
+    {
+      "path": "assets/characters/quaternius/ASSET_RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e637223cd6e70eeb1c6ad02431316c110e04fdf",
+      "size": 2960,
+      "sha256": "a6bd7f10b1353c367576a30def4a08237814c33a45cbc034efce591fff9e78ea",
+      "text": true
+    },
+    {
+      "path": "assets/characters/quaternius/Animation-License.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82f86ca5040ab545e31a904133747336cbdd0576",
+      "size": 332,
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+      "text": true
+    },
+    {
+      "path": "assets/characters/quaternius/Hair_Buzzed.bin",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "904d236c8aab3c96f5348ec3fabc280ebd61a203",
+      "size": 19892,
+      "sha256": "89992fc7a5319df6f2908e44a3b694329fac4b500629a573224702e5fdd16f77",
+      "text": false
+    },
+    {
+      "path": "assets/characters/quaternius/Hair_Buzzed.gltf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "500139952138d9a48425a9df54aa4198460e991e",
+      "size": 2006,
+      "sha256": "43752a4c8f2464eb2494a8ab179bf7ad237638a3d47fb3de0a38361db40e1451",
+      "text": true
+    },
+    {
+      "path": "assets/characters/quaternius/License_Standard.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b37c2d1fa14dfdc7033394635b31972fa091b77",
+      "size": 806,
+      "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+      "text": true
+    },
+    {
+      "path": "assets/characters/quaternius/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8bf515c8c0a8eba0acff80d784f802e9f34a23a",
+      "size": 2981,
+      "sha256": "93d0205d8f3c3f65e762ee19cd89ae0b32bf850454c87c3233fad47496db412e",
+      "text": true
+    },
+    {
+      "path": "assets/characters/quaternius/Superhero_Male_FullBody.bin",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54309de6c6ccad823a8ced11056f4013b197b1c6",
+      "size": 720076,
+      "sha256": "459003f9745853ae562a85506a2b94dd56515c1f37728f9fa3d2ce1a3e4cd92f",
+      "text": false
+    },
+    {
+      "path": "assets/characters/quaternius/Superhero_Male_FullBody.gltf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e4b5b57dca66cced9127b25a6f111a0919da00a",
+      "size": 30989,
+      "sha256": "e7fcea214ecf8855afbf910b50de6f9c7d1decfb71ca28bad8a4481452dafeb4",
+      "text": true
+    },
+    {
+      "path": "assets/characters/quaternius/T_Eye_Brown.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d037febc2789c86fdb40d7ccd4c0a1d0591cfbe",
+      "size": 35958,
+      "sha256": "d08e3356a83211bc6ca21fe3a8e39f4b5c1a3b8f85457fc2c0fb57be09935025",
+      "text": false
+    },
+    {
+      "path": "assets/characters/quaternius/T_Hair_1_BaseColor.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c398ca7d10a12d0a1c3fb19d459280bde868594b",
+      "size": 1570376,
+      "sha256": "bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e",
+      "text": false
+    },
+    {
+      "path": "assets/characters/quaternius/T_Superhero_Male_Dark.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6391f45275f6c904edbde5daa500bab26b103366",
+      "size": 1384380,
+      "sha256": "df680cbc1967a61e85998bfafb8f7bc0a36dd604bb3266486c4b06b1a184bb45",
+      "text": false
+    },
+    {
+      "path": "assets/characters/quaternius/UAL1_Standard.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "473e59080288428d0b6da826ba19324d07b191f0",
+      "size": 7618436,
+      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+      "text": false
+    },
+    {
+      "path": "assets/characters/quaternius/chase-runner.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a29905a5463105cf4ea360f0795a9cd26492950a",
+      "size": 1298072,
+      "sha256": "d61bae794f47fa9084d3dd861a47a77bc88055bb66771c45b7a94d44e4cbc71c",
+      "text": false
+    },
+    {
+      "path": "assets/characters/quaternius/grounding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7f236a4c07d181b45b0857b4193ccffb34f7f11",
+      "size": 3964,
+      "sha256": "f1ab7d949dd58e4fd6457d6b8e161d1579b6dca48b5d75d652b0643d70a5fff6",
+      "text": true
+    },
+    {
+      "path": "docs/3d/ACCEPTANCE_1.0.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bef785e2eed64c1bf8f2f0c15d1695d4ba926418",
+      "size": 6973,
+      "sha256": "da816340034836d2f19f71550980a3f24724db56643f3daf7299fc21877c60c0",
+      "text": true
+    },
+    {
+      "path": "docs/3d/ANDROID_ACCEPTANCE_0.9.1.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb37afddd370d935427fbc68ff3700d5edff819f",
+      "size": 5135,
+      "sha256": "9a8021495be62d3b4730e12fae4d57e8ca0ad4a27063a420eff4c9a4880f79fd",
+      "text": true
+    },
+    {
+      "path": "docs/3d/ART_DIRECTION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "743fb336237b7ef3b3792449837bc47221f8158b",
+      "size": 5381,
+      "sha256": "4075ca343fac3fc2bf21efde5aeef52cfc33cce6f32eeffeea9f975b97234c97",
+      "text": true
+    },
+    {
+      "path": "docs/3d/ART_HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16f15966b8e2d24ba624e9827a69a93606eea067",
+      "size": 2703,
+      "sha256": "8d1cce19afbec1a279961c043ef86b2afbd9bf0b5203465a867798b45e7a3311",
+      "text": true
+    },
+    {
+      "path": "docs/3d/HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c7cde9275c4b55d84fb55b1d9ddf46ee32d2dd8",
+      "size": 3527,
+      "sha256": "7194f806deaf56f834f332f1f3205c94d1e44826b9b60d63c93c806688ed22fc",
+      "text": true
+    },
+    {
+      "path": "docs/3d/KEKE_ROADMAP.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bfc4b55a8080fe48d87d9246a6eb965ac8a95c5",
+      "size": 1688,
+      "sha256": "79f98cad65eb1a7dcb48e75b02b61d03835f6ab8cfef1f581aca57d999086c44",
+      "text": true
+    },
+    {
+      "path": "docs/3d/MULTIPLAYER_0.9.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e41faf3e3e352c81cc36507313cc76e0cc97196d",
+      "size": 14156,
+      "sha256": "9dd42a16865b65e5793bf898c37242115da353cf6d2c57ee39706923ca515837",
+      "text": true
+    },
+    {
+      "path": "docs/3d/PHONE_TEST.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32d3f0ae7eb3ad9a6c68135290fa14191603e62d",
+      "size": 3905,
+      "sha256": "7f81f2a72145ba5ab4964192b2f87c873ddcf26cbd25874447f4eb7fe91d167d",
+      "text": true
+    },
+    {
+      "path": "docs/3d/QUALITY_0.9.1.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84fba1d1653a7f9b5e23b418f94d5930d1d33f9d",
+      "size": 8956,
+      "sha256": "bb11206512e0265597876e7ee0dfda6e0a3b77e7aa2d7dacf5ac5305a361cccd",
+      "text": true
+    },
+    {
+      "path": "docs/3d/RIGGED_ASSET_REVIEW_0.8.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec9ac0972d9ae7d7a2df3b6652258d7413c361d0",
+      "size": 3880,
+      "sha256": "0875249048a2bf4ee5cc5d23f014a71f29b90c18583293e81f4d0b99ad6885a5",
+      "text": true
+    },
+    {
+      "path": "docs/3d/SAFE_TEAM_0.9.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75d70e7b16e55f7026db683b9781f9e890459457",
+      "size": 9856,
+      "sha256": "591b8cd79519322dcc138c504e9b09d97c84b9bd49a50586ff614f6f3f46d7bd",
+      "text": true
+    },
+    {
+      "path": "docs/3d/SOLO_CHASE_0.8.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "576fb53bb7a4078621b3cc4f1e6666ebeed1cf03",
+      "size": 10000,
+      "sha256": "65da4b9e0a846b61f573b18e0431ae9309dfb14d283e473ad42805d028600250",
+      "text": true
+    },
+    {
+      "path": "docs/3d/STREET_CHASE_0.7.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "202d491d685858aa00eb40e4b2edebe6511bf620",
+      "size": 6955,
+      "sha256": "c88bf33ea61480df32725164719cfdeb21e5e1268970be625780b1d199cbbd05",
+      "text": true
+    },
+    {
+      "path": "docs/3d/TEAM_CHASE_1.0.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "530669ee6577f2fad62a645518926d5752133d56",
+      "size": 10609,
+      "sha256": "d2dfd4caf28f8c9a87185008b7cda2da4b13a9bdeeccb6d0e4c76d3c7399b8cb",
+      "text": true
+    },
+    {
+      "path": "docs/3d/TEST_REPORT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aecfe0f11e72e3374e72fa2df788d867a5f561f4",
+      "size": 9401,
+      "sha256": "4fb4d82bb2f61236e55389a093a54d0577fcc9fdc1efe0a9f18c41226351da91",
+      "text": true
+    },
+    {
+      "path": "docs/3d/THIRD_PARTY.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "434ee73c8b9c763b8eb173e4a950ede924378f0b",
+      "size": 560,
+      "sha256": "0d07c8d9b6da1fb8d692d4a5aab4e270ffb20688ee7eac6a291e7e3ddad877c3",
+      "text": true
+    },
+    {
+      "path": "docs/3d/TRANSITION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17a42d65cfd9a92d18b5ea251f3b55037b25ad7a",
+      "size": 4267,
+      "sha256": "5e7c9c26c48efb8be2fd8e48d224b6f86b10805beac6b36db4cf6f33a9cb20d9",
+      "text": true
+    },
+    {
+      "path": "docs/ANDROID-BETA4-REPAIR.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4d15303cfd75d4d371f2fb0f57caa05e12af079",
+      "size": 2475,
+      "sha256": "a0b13541a13eb53a36a63e54d85dbeb7fd77122cc1069b9be1f2578e4c2de7ee",
+      "text": true
+    },
+    {
+      "path": "docs/ANDROID.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "154a9ffc28444b8e6f62a3b823d764d35dfa457b",
+      "size": 3169,
+      "sha256": "6f84110d2f419761f7d4040ea0074bc6eb33adbcf58c9b2157a38642b30a5d09",
+      "text": true
+    },
+    {
+      "path": "docs/GITHUB_BACKUP.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "647da882e0d3f84f44775e47919d0ede9c59b188",
+      "size": 1363,
+      "sha256": "8fa8feb7e17bf9d38c6982858a19485c9fbc91802fc99a01677fdf4ffdc32fad",
+      "text": true
+    },
+    {
+      "path": "docs/NEXT_STEPS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8897a24f9360e4b308b15678745f7d7dc7e69ae",
+      "size": 1371,
+      "sha256": "66b03f55951ce9b249f285f73c427be2a9933af895ed847418bb994227a79060",
+      "text": true
+    },
+    {
+      "path": "docs/TEST_REPORT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92e34cf155b68334e3b3abeac21d951ade5ee538",
+      "size": 3400,
+      "sha256": "7c55cada8ff1d9610608e51a315bc5318f5678d66b343587fb739b2f893f2278",
+      "text": true
+    },
+    {
+      "path": "docs/TEST_REPORT_0.3.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c35f0b674e995fe3eb10f5d8e23d61e23bbeb60",
+      "size": 4693,
+      "sha256": "7991bbe683c1d291ff77d5d3531efedab2efe37ed63bb447fafbd432dd38cccb",
+      "text": true
+    },
+    {
+      "path": "docs/beta/ANDROID_ACCEPTANCE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "054d152cd94ad5097bb3d40fdf8406fdb4ff562d",
+      "size": 8814,
+      "sha256": "d5e1d1dcc256b57a59929f67f78cdb6ca5663192b4018bf15acfeac1285bdc9c",
+      "text": true
+    },
+    {
+      "path": "docs/beta/MOBILE_WORLD_HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a1afef2a80ea4082a952a7001e226030de24242",
+      "size": 8007,
+      "sha256": "dc3ee62f3380566de08cab29b4de6d75370e9181e165adde798f9523057d00ef",
+      "text": true
+    },
+    {
+      "path": "docs/beta/RELEASE_GATES.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d53a4a75ffe25b3bfa9e354c910715c335ae973",
+      "size": 2316,
+      "sha256": "ea0d167e072b9e174e86c0f37d6be3aa7265cb8390a9c4c93fbba4ed9dcb80ad",
+      "text": true
+    },
+    {
+      "path": "docs/beta/REPAIR_HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52532320cd7bef9f00958bc349f29ff45341bccd",
+      "size": 6991,
+      "sha256": "5b592261454d9970c6b415b5d05e6137ab15985081e91e0634c6443f260d98a0",
+      "text": true
+    },
+    {
+      "path": "docs/beta/SPRINT_HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74cdeede6c11fb3b96680a4ff038979e88f994bd",
+      "size": 8713,
+      "sha256": "6f95477e188cb14c95b91269bf64d17e88819842a67032aa85dfef3c71811342",
+      "text": true
+    },
+    {
+      "path": "docs/recovery-20261020/ANDROID-VALIDATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1ba8f775fd6eeb78f42c37e3419a74955953967",
+      "size": 1088,
+      "sha256": "e07853a9d754b05266a16f26c8f07d428369c6548a88bb77474919e2cf4fac5b",
+      "text": true
+    },
+    {
+      "path": "docs/recovery-20261020/HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38d5d4f6bc674a4ac63936b993ca6a1d00efb3d1",
+      "size": 7253,
+      "sha256": "7b71aeff2cc16796325ddfc646292523b6022833cbd1a143e7175118f6186293",
+      "text": true
+    },
+    {
+      "path": "docs/recovery-20261020/OWNER-GUIDE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6db15c8bffffbf0ac0f6e7e484fa76c2e0fb28ce",
+      "size": 5523,
+      "sha256": "4cf415d168376f37de67f0e6e0f6b7ba6abcfff2cca0097ece6e1db982cf8beb",
+      "text": true
+    },
+    {
+      "path": "docs/visual-sprint1/HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f7766123486e76055dc4f1e4aa1cfb83371fc9e",
+      "size": 6306,
+      "sha256": "117c5476a6c6b4b99dea54295b081c60827b41a5e32343964752486cefb3912a",
+      "text": true
+    },
+    {
+      "path": "docs/visual-sprint1/automated-tests.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e7814e5ec37c1c9df2fdb0961bcef55cfd7e845",
+      "size": 12739,
+      "sha256": "5fb5cf0d7981d5781ff30b316698c671e8b8cb75b0acee5aee5662746b29d00b",
+      "text": true
+    },
+    {
+      "path": "docs/visual-sprint1/character-comparison.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72e6dee696461a7cf95a0e72a03aa1b8788ffc54",
+      "size": 289368,
+      "sha256": "cbdcb145e0922373c1884e45804158b60e941a0102d35e9ab0d8435bf1d8b5fa",
+      "text": false
+    },
+    {
+      "path": "docs/visual-sprint1/character-tests.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "818248990004059586c0aa05ae53a5fd0a8319f4",
+      "size": 581,
+      "sha256": "459de2470ea0be54696f29def01b533c74339315e03a63b1c9f92d7bac057097",
+      "text": true
+    },
+    {
+      "path": "docs/visual-sprint1/connected-tests.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9758b2a357ab7ccffdf419b6b0961ea60e9ab3d",
+      "size": 3168,
+      "sha256": "8168f12c27687fd60c70268ac006f2ab14c85fde7da021c038b360c616ecc3fc",
+      "text": true
+    },
+    {
+      "path": "game.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce53b8e8ad5b4e6aaa91b4aee730af8c1ec4b4d1",
+      "size": 32105,
+      "sha256": "b30b198b5de949b193841ca6bb432edaa3975581e0799faf90155aca9ae46ec4",
+      "text": true
+    },
+    {
+      "path": "index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b2a3ecc3a8461a5f767f2ed1f8eea6b040a56a2",
+      "size": 4605,
+      "sha256": "b9387c73b94626ca5b4c8b39b57c0a56d58d9545e54edc266bff58fc16169a69",
+      "text": true
+    },
+    {
+      "path": "network-lab/CONNECTED_1.0.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa7ce3244428ef3a2fec040d5bb875846fd0e9fa",
+      "size": 5652,
+      "sha256": "3540e4fcd1d7a0139c5f81ab6ca2137bbde79362bfed04b26c32238f39ad8c0b",
+      "text": true
+    },
+    {
+      "path": "network-lab/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b576691b8087f2e78765ddc0a1b14b4c398b515a",
+      "size": 1812,
+      "sha256": "7b73c8143b77b50c8c4e6edc0c50ccf12d85d4ec97b980742635a7f3f415fd16",
+      "text": true
+    },
+    {
+      "path": "network-lab/browser/connection.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08a4d2d70d53f18edd9f8bb46d1be7fdcc074afa",
+      "size": 3820,
+      "sha256": "5e1294af0d6c405e96e633dd861ea37f51781cf5eecbed0e1fe78ae455bda2bb",
+      "text": true
+    },
+    {
+      "path": "network-lab/browser/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d794b970e3842cd4e3931bd9dcca280ffa027fdb",
+      "size": 1832,
+      "sha256": "a31c35ada952da2f65251de687b1ccd436dc7bb0ae3ec3d6d731e5393a538c06",
+      "text": true
+    },
+    {
+      "path": "network-lab/browser/main.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ef7e9e8adaf79037e4f615cfc8a58b35075faae",
+      "size": 3558,
+      "sha256": "bac672e457ed3ad31ce385bdb20756ac21798dd9f859f1e3811ddc9d482a2d0e",
+      "text": true
+    },
+    {
+      "path": "network-lab/connected-room.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18dd6afef9761ac9ab73c269988995244535545f",
+      "size": 2070,
+      "sha256": "d08ccf2d8419517911e8bd8be7200c83b1f10a26f565943e2f5d1c245cb9b57a",
+      "text": true
+    },
+    {
+      "path": "network-lab/connected.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec53e5a5ef8b242c23f39489d2ac9eb47307dc65",
+      "size": 5095,
+      "sha256": "1716c90b5eba123e6adcd67baaa0cceb12214cb37549399c8177cbb0e610266d",
+      "text": true
+    },
+    {
+      "path": "network-lab/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f36225e6dfef37623d2e289f13f692e5f8b4daf5",
+      "size": 45841,
+      "sha256": "4a6861cda1ad453c6bc0b793d1740bd1d0a6d1af20c52f9a1d1ec95959247b45",
+      "text": true
+    },
+    {
+      "path": "network-lab/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0edb58503855e8b445e025c850351a8589097ab0",
+      "size": 234,
+      "sha256": "ad6a9a7d6138e7707fe3acf84b2140b0202e54698857aa59aa64a60ffaa139f0",
+      "text": true
+    },
+    {
+      "path": "network-lab/room.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12a1e15db35c2a24d0be4bf6c13063ed58b67776",
+      "size": 5643,
+      "sha256": "695b6778f0e40bc6db0195b4bef87c9f52659a1ca1e7558cb42d6645eb823673",
+      "text": true
+    },
+    {
+      "path": "network-lab/room.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96db83416286f0986492eb3107bb412566c2b982",
+      "size": 5956,
+      "sha256": "036f3d97bed8a2ac14911df7b7dbff8e7e7bd8f05844a214d4f806619741ae09",
+      "text": true
+    },
+    {
+      "path": "network-lab/serve-game.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c52813eb9788ea03136de541d652cc792f8f655",
+      "size": 363,
+      "sha256": "894772f36836c343fe9604001f9362fdde27305221ff75f4a57c04ba59012104",
+      "text": true
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ec4fff03cdc1922f7dd694d5728dffbd529e044",
+      "size": 15832,
+      "sha256": "d99cd1bdba05643c004b007f632b440179973c43c6782b7b9972c1255beea461",
+      "text": true
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0361ce1798174dc7612ac1a18ae2ffc1c0a7e4f8",
+      "size": 1139,
+      "sha256": "7391c54b3f518e9143f32009cf310b2419f96c6c7cc63d6887316a485c0155aa",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ac4f3e69eab49b365992a44b8ce887da280b43c",
+      "size": 1357,
+      "sha256": "69775fa2a9034281d2646283c6c791df730faa6821a9241cca0e58a88e928f43",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/audio.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85e967d625813acf3bf7cb77c5d435acf5752a6b",
+      "size": 8187,
+      "sha256": "4fee20b34b6cb74b25694c92046e7d822498cb46920c7513b3d55a16b299cac7",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/character.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "297cec3c37cfaaee1403d4bb906089409b8c55be",
+      "size": 11148,
+      "sha256": "4951fedbd3883aa742aff6fbcfa526ff5bac6110da028fedd8ab73dcad6e84b5",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/chaser-match.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df049b77780ff3181df0e2ae4f37a7d65d02f416",
+      "size": 1626,
+      "sha256": "572071ed55f4adda5721beccd0909bc6bc6516120ba49757f3a5a400d43a5d71",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/cinema-character.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "595ab1cd0ca89323189173393580eea54dadcc67",
+      "size": 6387,
+      "sha256": "1958f4593474fdb34403684181033a7756898f7fdb458ca670b95a8e53bd01ad",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/disguise.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f058aded59a88669c254906cc29a18b490ea21e7",
+      "size": 1720,
+      "sha256": "4d7262211417fb6ac9c744d520ff47ff877a5dbccb5976a34acef54f1881b920",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/feedback.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac5c73d3909111b0cc085178b6bcc9878d484371",
+      "size": 1194,
+      "sha256": "3d093e914b258ac0a228358c6dcac48862032d7a116c81983b09814fb06fce69",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/graphics.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81f127dd1f47a87f615c5ed8e83a07c462f34b54",
+      "size": 497,
+      "sha256": "9e073947ff4cec7922dee741b179462c11cfa0b78fcd55f31340c556c596900a",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60531988758f300a75dbdac19b5cebc27cca7567",
+      "size": 9126,
+      "sha256": "68dd6e8643ed4de3158f400768b2e34181603e96bd53c43943c4647364ad1a4a",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/input.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65a609b036ba3fdb6efc8476e7024ad4591c97a2",
+      "size": 4133,
+      "sha256": "8cabc64a71a99c3a29d87291a2c390fb0b961b66f48868e9d51a9afb9565f335",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/main.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "373d4b79e864bafd37913e6a2820909593c3b0d4",
+      "size": 18388,
+      "sha256": "60330b89f826cfd223be04e904038fcb047b607147979f3abea38796701dca6a",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/minimap.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f646ff6c9fd01315679b63ac11d4144b2012067",
+      "size": 1510,
+      "sha256": "5d074a3b67e95e4156834fe80cb4f49948abf00ea03ae483bbfad40d8798ff7f",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/mobile-settings.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b74a3e9a03c44bbece16098ae909d78f0c500e9",
+      "size": 1319,
+      "sha256": "6d4041a6ffb5a5f0d49066efe39bb11552fa0bd672092d5f8d0c22a0a256a1af",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/population.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3f5b661f8fc8d4355a0b0c6c22f09b299e74c28",
+      "size": 2019,
+      "sha256": "3563c7bd717b6212b3e835f1ad6cd9b47bc4ddf342c14b22b1c284609d73b217",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/records.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "518188a2d1e38a9887eac82c6fadf7cf719c9d4f",
+      "size": 1911,
+      "sha256": "483308b6ea0414039fb5c55875e78d57faa86dc5e8455f86df9d2b15e4247a37",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/rigged-character.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8437fb51a620836fdbf6a4e7667e2f8a7cf6411",
+      "size": 4397,
+      "sha256": "ee05a9dc43353df08001f1050d9cdf7495a049287488d3506ef39aeb3a262f6b",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/rules.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ae0e45b19975b53036d5b0648145d8a3078bd45",
+      "size": 12233,
+      "sha256": "bb58488be783eff6e60501fca996457c03fdc8236fe6cdeff9e02ae93aa78305",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/safe-zones.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a915b1e2f7dd5951f35c95caf1de1da3b6a0794",
+      "size": 2899,
+      "sha256": "8defd0910050962e06cf1b7619e323a24fde353f1c15cb17a71732f0f0ee43f8",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/scene.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05144c1e0911e2808782dae84f58d2d77d58ce6b",
+      "size": 21659,
+      "sha256": "7a9efc538f54afd0ac3264016c8d9576eb7fa7bac75cf5ea32e74c3e57e5c87b",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/showcase.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efb0092477f89969683de1699239de0323005e4e",
+      "size": 2498,
+      "sha256": "96a7f5f92c541044e87bb8101ef391fe295e82c4f6c604b7206b15c3eb3767d0",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/showcase.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffd8fe4f38fa5c5f7dc282678f6421441d20c5dc",
+      "size": 3617,
+      "sha256": "1ab5b9a219c002c0ff51e24e9848e482d97e6e83a1351b893169e1f04183379d",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/squad.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8ad0b471f2fbf9aea6b463aeb34a7cbcbb59cf5",
+      "size": 13019,
+      "sha256": "9811c684a735ae7868b24d3cf8f1e616cf0d146ca1abf751d428f51839049da9",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/startup.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6d99c9698fb1cf2318f8e2c4039ce6bffffb054",
+      "size": 1382,
+      "sha256": "f679586114ef83d5796c091ce96d13be8e7907e790df39c245ef6739371c9892",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/styles.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b52965a7e73477de9c1d99041861a6088240a709",
+      "size": 13173,
+      "sha256": "e6a96cc615a6b8694b3a5fd68422a6178dd5fef1c167e3dfd2d5ca75b87dd0bb",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/team-rules.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5a0faf960527a4a3010e30017c122991cc567e3",
+      "size": 1908,
+      "sha256": "2e68f1c708682042ed94a9ef48c764764be58122af8804f96160a3fbdec4dd0e",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/audio.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0374b91d054371e07fe57df4fdf0887658026301",
+      "size": 5776,
+      "sha256": "7f9c03ffe6e60a1c3802b60fd6972ecf2482aa836369374dbe3830297cab7bd0",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/character.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b0faaa62bf9171af680a76e19c4f2ec0b003fee",
+      "size": 3142,
+      "sha256": "a7425be4bb10cdd2b5c3a0d3f1ce42c6f19b0dfcacd5eee5bc847f0a29e086f2",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/cinema-character.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a50b3b0eef525d0bd1d5b0b627fddde717c588fa",
+      "size": 3863,
+      "sha256": "64cd3fa753bf700416d558f454a04f64fa9fdf8f785e0f728c1be87800aa98b8",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/disguise.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "389edf297243e320cb9fab0a578f0c1bc574af7d",
+      "size": 4479,
+      "sha256": "50459e80baa30cbd45f2e8e35fef4983ed31b9dd25c543a938fb32a46f814422",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/district.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c62d5da5e6cee41efaba403a78f43923508fce0",
+      "size": 1863,
+      "sha256": "6114c5c8aa8a6e0051d921cdf56ad4573bb0cfa0419655f9c6e5a69dc1026142",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/energy.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f549d6c0fd7799fd683b0a7d58e24857c1fba60c",
+      "size": 2022,
+      "sha256": "f61bd11dee2952bd221ecea56259c25141f85c0d034596d6b8e7919d22e3e502",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/graphics.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bd84d0276fe8375f0a8dc6fca8bc309f65b1af3",
+      "size": 748,
+      "sha256": "5b6e89035aa3c49ae93a5d64ba786448fb18c049fbaccade7f90d4f9907bfb02",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/input.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a4550ae6708e54771e90c8a1f68efdc99fb20ac",
+      "size": 1975,
+      "sha256": "75991c57303bfc93d7f268c13b0b308a20014fafffb29f3049341334ded1b91d",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/main-lifecycle.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ed82cc3c2b5326c24e04e033025a7aa7c852ba6",
+      "size": 13939,
+      "sha256": "f8ebd112340dfbb3a0c774d75a28441a7c8170f55b2f564e0e888efb2a9b3f54",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/match-completion.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1a14f3a85ced0140b11167619fad0b73563cd6f",
+      "size": 2957,
+      "sha256": "853ad16e50fe9410bc828ba23061be5014159833c8a20bddf9d80e3bee16182d",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/mobile-world.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f4bfc2211bd1eafe0d6df9425bd4efee9e2d990",
+      "size": 2822,
+      "sha256": "33c42fd686d340e5b252c61ec6a52aef22d7b00b3659f8c019ee6aa99c3173ef",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/navigation-cache.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bda5529e526a5c6aacd048ed8e25f015cbf41ce",
+      "size": 1995,
+      "sha256": "8a85e862a3247c59c08a529d17b6a0c417e84e7080197de03daaadf05f88ea00",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/population.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "452eeaad300d0b68cd576f6119c63687838dee2e",
+      "size": 1513,
+      "sha256": "5bfd58573c6d3d6cbcd9f0533c89e1826b17781510697dbf573ed0a34042ecfc",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/records.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98a944390b697150dc9b4ed5664c8d107721729a",
+      "size": 1566,
+      "sha256": "5b2dba4d9a16fcf0c3be2adf6a861cbe6519ac21c63edbdbda497a202fd11419",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/rigged-character.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0043984afde6b0a30a4e11b26957393aa7f3b2c",
+      "size": 6517,
+      "sha256": "c2b7cc308639df25d885c4197b68cdb91cb3b6800c71084d8c25db5f3f0facf9",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/rules.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3ab89a989c57e671e2726997df19f929ff20b23",
+      "size": 2347,
+      "sha256": "0c980e4051d12482549532f11a8a0f33f084ce616f6af22082e518aeb9858824",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/runner-decisions.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "263e503b3f70fa3839ed06ef3c6364f08b033e2c",
+      "size": 2961,
+      "sha256": "e8488bec2addf7fc0d2ee946838c162da654bdb719b1ebcf0af87e33727e5dac",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/safe-team.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f8cb0fbf59babc3cb6a66d1da98c4d7fd2495f3",
+      "size": 5663,
+      "sha256": "fe5b848c60ceae69bea7a35aa6bc6b9cbbf8eb025b4d849e67cc956c0b3a8173",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/scene.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b87088b6b002a9aacf963de2dc97d6074c3a6f8",
+      "size": 1931,
+      "sha256": "5a6b8372e856f6a4d6458599ad0e89b711b2ca87f448781615f0900af61379bb",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/squad.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0abd7e51e78d93cd147bf8cdff68d70e9f8a8b8d",
+      "size": 7524,
+      "sha256": "47063a8c2943df4a755ae2214978322db5d7d20eba3061931a8a9887e4950fdb",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/vehicle-lab.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfd93e93503ff7c396b8fabe4ebfb245372c030a",
+      "size": 1956,
+      "sha256": "8f8123904cba930e98a1d3da227d2802687ebb1ebdf15f348a8b95a60db5d79e",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/tests/wayfinding.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b21e7ebc6ebf4598baff266a823cc6a9eabd45d5",
+      "size": 1085,
+      "sha256": "266cdda56340b82c2f17b83ddbb718db2f429c234dc128c313a7b5daeff5e717",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/vehicle-lab.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e2e660101fa4e2cd548c1f08864b88ff652576c",
+      "size": 3725,
+      "sha256": "3286bac572315bf2a17434cd1695bab6f69625a426a7b8d3a54872408a72dec3",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/wayfinding.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1b89a54717b299c9d55ac6d3818fad6b0a66e0f",
+      "size": 2127,
+      "sha256": "17d1c2cf71d89d8b6606747134568379c7662a1d661e9d17fc5ee7eab724bdec",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/world-data.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1aff5466d35d8712f0d4870f6c1762c1ffbf3f3e",
+      "size": 7568,
+      "sha256": "878637279e3be4fde4fc0e3a1d07c22b55996fec85ad3115a7570578807657a2",
+      "text": true
+    },
+    {
+      "path": "scripts/audit-offline-apk.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71f0d2309b2928e777d45f27459c7f4fc04b704f",
+      "size": 2395,
+      "sha256": "b914b7591dfb8b6f268e152ae2f870f082c668408d484fe15ff7bcc912bb7c85",
+      "text": true
+    },
+    {
+      "path": "scripts/audit-team-balance.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "691f86c07cde77cd736efab78e613a2b04e639ca",
+      "size": 4547,
+      "sha256": "2847ccbb005d66d788339e5f28a70e169aa1fdbf8ba1e276a13b1ba96644f228",
+      "text": true
+    },
+    {
+      "path": "scripts/build-3d.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e43804fb643266b8ec5a443642043d7433b7068",
+      "size": 5619,
+      "sha256": "214a5a4aac934e7ae73b712f60a2aa6db06a6393e21af2f35b6190b6b3a66b34",
+      "text": true
+    },
+    {
+      "path": "scripts/build-android-sdk.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bef36c5e88b92cef3e0b13b6ef570ac83820d6cf",
+      "size": 2436,
+      "sha256": "ea2689a325261afaf798edfffac8f90a68cac846af296d49b62cb8b525a6209f",
+      "text": true
+    },
+    {
+      "path": "scripts/build-android.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3675912802450ba68a919d3b1152cce6633551b",
+      "size": 2215,
+      "sha256": "9a3cafa1a3bdc14b61770202152186dbdeea286def007ee256b701e95aef578a",
+      "text": true
+    },
+    {
+      "path": "scripts/build-connected.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98d19892c7dde4b00b934d2e35cad81070732ca3",
+      "size": 1511,
+      "sha256": "a025d86c4b78d5f012c08cdca6b8c8e7b712a7314b6b686ff0850a8a5e27fd9a",
+      "text": true
+    },
+    {
+      "path": "scripts/build.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee1c994d06acb0297bcb6fe132fe6ca340e5216b",
+      "size": 695,
+      "sha256": "6fdf3852d2c6b7c1d1b72c08ab12862f2b490b40c9bd333545e25557e46fd758",
+      "text": true
+    },
+    {
+      "path": "scripts/bundle-options.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dc0cbcce971b504fc6ef42de3d992609fb896a7",
+      "size": 374,
+      "sha256": "80e26d5c0ebd12832269a49c3b04595e2df3e6ce3a1e9420bf406302ffe3606f",
+      "text": true
+    },
+    {
+      "path": "scripts/compose-soundtrack.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "681eed83b443d347e90c48f582a6659e0fd0d963",
+      "size": 3937,
+      "sha256": "17ced6ed4093e1b3a0154ffb0977b718633040aa63825ef41f3a9021248bb37d",
+      "text": true
+    },
+    {
+      "path": "scripts/ground-rigged-character.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8d29371a63b0a355ada55b1f090ddf29512b7d7",
+      "size": 1787,
+      "sha256": "a91d38a12ec8c24beb62194cc451df517b00146ca466c730df92a2bbb52c85c1",
+      "text": true
+    },
+    {
+      "path": "scripts/measure-team-rounds.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c44aa58fa0168fc6178efa488c663941e4b144a5",
+      "size": 1597,
+      "sha256": "c3a2d7e1d197e308e1684baecec86b269da6990cc098ddbfa4fd58c8ba6243ec",
+      "text": true
+    },
+    {
+      "path": "scripts/prepare-android-3d.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "193f69d23a949b6f9e93b5bab070b9ffa5d43fba",
+      "size": 32,
+      "sha256": "eb225167c704f9ee4b11e5d321effd0305f061561ab006b1cdccf8621f614e7e",
+      "text": true
+    },
+    {
+      "path": "scripts/prepare-android.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1e40bacaba205d146ea96d5466ba8d23fc1ed0e",
+      "size": 310,
+      "sha256": "ffcb779ab27a7d236cdfe77e9e386133b203c1c137d2a12a2414e5b46ee5d35f",
+      "text": true
+    },
+    {
+      "path": "scripts/prepare-rigged-character.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b238b863d5659e3af82c3b43594edda952f6d2a",
+      "size": 8606,
+      "sha256": "99616e3ddf067b478e434f5868ae2600a6abebff2d4aea671dd15166df73c6c3",
+      "text": true
+    },
+    {
+      "path": "scripts/visual-character/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e956e2a1578c25218e8ccfe2374fb6b39b1f7b13",
+      "size": 854,
+      "sha256": "ff944b5f36382cf382a43589be99b904b17aa3493ca51ce0961f0931f6a37eb0",
+      "text": true
+    },
+    {
+      "path": "scripts/visual-character/repack.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8be9358de6383dceced795018c1596963b4da79",
+      "size": 5603,
+      "sha256": "6a82dd215f62b1ac8de259880a91bee4f2981f084132665ddecc7290cdac9749",
+      "text": true
+    },
+    {
+      "path": "scripts/visual-character/simplify.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5fe109e41e958614977976d06a3ed1da50fc851",
+      "size": 1472,
+      "sha256": "6e1ef4aa92c1de80e18b0a5496325e303daa028895e4ed96c091f1bce3fd704c",
+      "text": true
+    },
+    {
+      "path": "serve-phone-test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e04dd37f8c8872daa412bf70fd5811cadfd7dbe",
+      "size": 3538,
+      "sha256": "18a7a118f7c75731e537dc8346870f134e10ae1509cda7d6db079d9455c84702",
+      "text": true
+    },
+    {
+      "path": "serve-preview.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a3b3b5494933b586347e139e285b3492784afed",
+      "size": 959,
+      "sha256": "5b7e7e16c093ce78f506fa6acf1b8c0e6fff63c9758d92c7d968d4f1db7e3e37",
+      "text": true
+    },
+    {
+      "path": "styles.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84a4df42d90e4a84503e96ec7884c794f6d81ff9",
+      "size": 11139,
+      "sha256": "0bdcd087dca472db572273ee14f1d3d7204351d2a27f4af68ffc0a9a46abb412",
+      "text": true
+    },
+    {
+      "path": "tests/android-source.test.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2044cda16a837009c93f1951a4530ed4255d1b3b",
+      "size": 1096,
+      "sha256": "58cb711e386533a1fafe7d73bf17893430928fd03a6e318dc1920024ce298529",
+      "text": true
+    },
+    {
+      "path": "tests/bundled-character.test.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88b02f7231bcf2fb97de3ea400db2f06469b0598",
+      "size": 2089,
+      "sha256": "1659f0b47506cc82cd32cde3de7289e8cd9fcde36043ebd24ab81f7724c1c4ac",
+      "text": true
+    },
+    {
+      "path": "tests/harness.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ae3c16f01afd287c6d7376b7da1162ad7840afe",
+      "size": 2069,
+      "sha256": "05c4566234623fc5f2fbbcd2a50581675b4d301e516ae9ba59af9953ee8fcecf",
+      "text": true
+    },
+    {
+      "path": "tests/package.test.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b821b4139e4cb85cd12feaf25863787bd6a925c4",
+      "size": 1271,
+      "sha256": "2c560f26dcc8717a8fde5e9d2499f585807602861ad0b88aec3b7b585470b38a",
+      "text": true
+    },
+    {
+      "path": "tests/phone-server.test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b73f3b6b40ae2fc8961b8b98e9864a6d22f9a159",
+      "size": 2140,
+      "sha256": "baf08f49dab61bd712d3367a570f7c3ddb781aa820e4c554470e09d64d0d2684",
+      "text": true
+    },
+    {
+      "path": "tests/smoke.test.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12328b0a9f186d68500d30da54185714fb3bf7ac",
+      "size": 9689,
+      "sha256": "3f51d8771e280c0c77401c3af6235f3beee83646b4e33c69c4c88f60dc75bdb4",
+      "text": true
+    }
+  ],
+  "omitted_from_native_snapshot": [
+    {
+      "path": "preserved/canvas-0.3.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "965847e0dbe15fd696963d5c8980439b29f8e895",
+      "size": 46361,
+      "sha256": "103164ef7e73fdd94362825b138e52c5e2ff080084c47b3a12ae92b2a0ae5354"
+    },
+    {
+      "path": "preserved/safe-chase-0.9.1.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21b3a948f8fc40632668c02ca4e8f7ba2104dfb9",
+      "size": 4732602,
+      "sha256": "2ddfcfae56b1b439503469c72da3d75e3b2c2cb4b621218464b57c4b516f9e54"
+    },
+    {
+      "path": "preserved/safe-chase-0.9.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acb18a49e98b88050f012aaf0a7ebb36150e041e",
+      "size": 1688075,
+      "sha256": "03861e1fac1f0def3256734639d9fcb693b5a5d8f81843161e33bb67990c6813"
+    },
+    {
+      "path": "preserved/solo-chase-0.8.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e5caf963ca220ef8c8a772db4b503f11aaeb4e9",
+      "size": 1680446,
+      "sha256": "4edc08fbdd9e2fa76d5abc64d77909f11ed754a4d487008f0b30ad6381fd3ce1"
+    },
+    {
+      "path": "preserved/street-chase-0.7.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59be59c71c0b9aa8f507478fcfd373dc140686c2",
+      "size": 1671910,
+      "sha256": "68ebc8993cfa6439e881cae7183c0aba553791c17ebf3e5b56aedd92fa2c568c"
+    },
+    {
+      "path": "preserved/third-person-0.5.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33cf5ad9dbe98f90daf41c7d169926420443a0e7",
+      "size": 1641131,
+      "sha256": "581ecc2dcfae817ab5f8e9b1e0d3c00901b58af94dd60693752f433f298c6c46"
+    },
+    {
+      "path": "preserved/unity-0.6.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f75651d8a7c69e9f3379104d9f79fa116935aab",
+      "size": 1649586,
+      "sha256": "a22fa1b0c967252e36f48637dc0a90dcb9040c4245932960ad901e7c39bf5581"
+    }
+  ],
+  "history_commit_count": 25,
+  "history_blobs_scanned": 391,
+  "credential_marker_findings": 0,
+  "description": "Native source snapshot from e7507b3; original history is preserved separately in the complete Git bundle.",
+  "excluded_generated_paths": [
+    "node_modules/",
+    "dist/",
+    "android/app/build/",
+    "android/app/src/main/assets/",
+    "*.apk",
+    "*.keystore",
+    "*.jks"
+  ],
+  "history_bundle": {
+    "sha256": "b2fa7d783961fa33dd306ff5d829ab06929fd7d830d5abdf37185d9cabdb8052",
+    "bytes": 19749142,
+    "commit_count": 25
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Unity Run",
+  "composer": "THE BLUES / CHASE AM! project",
+  "provenance": "Original project-authored melody, chord voicings, bass and synthesized percussion. No downloaded recordings or samples.",
+  "copyright": "Original project composition; included for CHASE AM! use.",
+  "tracks": [
+    {
+      "file": "unity-explore.wav",
+      "bpm": 94,
+      "bars": 16,
+      "key": "A minor",
+      "seconds": 40.851063829787236,
+      "peak": 0.49359226333327705,
+      "rms": 0.06937306051185892,
+      "sha256": "be7afc0318a48831e8b0aa88680479d6946afb9277e3a221b3bd040855db7b84"
+    },
+    {
+      "file": "unity-chase.wav",
+      "bpm": 126,
+      "bars": 16,
+      "key": "A minor",
+      "seconds": 30.476190476190474,
+      "peak": 0.6149306685788996,
+      "rms": 0.09477454864600313,
+      "sha256": "5f55e427141126d5be77fd65513b0c52731d969dd511376160085a90b9ed96ce"
+    }
+  ]
+}

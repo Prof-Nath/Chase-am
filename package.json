@@ -1,0 +1,28 @@
+{
+  "name": "chase-am-first-chase",
+  "private": true,
+  "version": "1.0.0-team-prototype.1",
+  "description": "Offline-first proof of concept for CHASE AM! by THE BLUES",
+  "scripts": {
+    "test": "node tests/smoke.test.cjs && node tests/package.test.cjs && node tests/android-source.test.cjs",
+    "setup": "npm ci && npm ci --prefix network-lab",
+    "test:bundle": "node --test tests/bundled-character.test.cjs",
+    "serve": "python3 serve-preview.py",
+    "build": "node scripts/build.cjs && node scripts/build-3d.cjs && node scripts/build-connected.cjs",
+    "android:prepare": "node scripts/prepare-android.cjs",
+    "build:3d": "node scripts/build-3d.cjs",
+    "test:3d": "node --test prototype-3d/tests/*.test.mjs",
+    "test:all": "npm test && npm run test:3d",
+    "android:prepare:3d": "node scripts/prepare-android-3d.cjs",
+    "test:connected": "node --test network-lab/connected.test.ts",
+    "network:serve": "node network-lab/serve-game.ts"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@babylonjs/core": "9.31.0",
+    "@babylonjs/loaders": "9.31.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

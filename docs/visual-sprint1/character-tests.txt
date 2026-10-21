@@ -1,0 +1,14 @@
+BJS - [20:42:38]: Babylon.js v9.31.0 - Null engine
+BJS - [20:42:39]: Babylon.js v9.31.0 - Null engine
+BJS - [20:42:39]: Babylon.js v9.31.0 - Null engine
+✔ clothed candidate and crowd LOD import native skeletons with bounded embedded geometry (300.614652ms)
+✔ native gait sampling grounds shoes in world space and pause freezes the pose (742.504072ms)
+✔ disguise changes garment material without tinting skin; crowd skeletons remain independent (165.151308ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1520.900173
