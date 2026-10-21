@@ -24,7 +24,9 @@ public final class MainActivity extends Activity {
     private WebView game;
     private FrameLayout frame;
     private LinearLayout startup;
-    private TextView status;
+    private TextView status, diagnosticText;
+    private final StringBuilder sessionLog = new StringBuilder();
+    private String firstFailure;
     private boolean backgrounded, ready, failed;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable watchdog = () -> startupFailure("Startup did not finish within 45 seconds. Close and retry. If this repeats, send this message and the Android System WebView version to support.");
@@ -57,7 +59,8 @@ public final class MainActivity extends Activity {
         frame.addView(startup,new FrameLayout.LayoutParams(-1,-1));
     }
     private void openGame() {
-        discardGame(); frame.removeAllViews(); ready=false;failed=false;
+        discardGame(); frame.removeAllViews(); ready=false;failed=false;diagnosticText=null;firstFailure=null;sessionLog.setLength(0);
+        recordDiagnostic("START · Android "+Build.VERSION.RELEASE+" · "+Build.MANUFACTURER+" "+Build.MODEL+webViewVersion());
         showStartup("Loading bundled HTML and JavaScript…");
         try {
             game = new WebView(this);game.setBackgroundColor(Color.rgb(23,44,48));
@@ -71,11 +74,11 @@ public final class MainActivity extends Activity {
             game.addJavascriptInterface(new StartupBridge(),"ChaseNative");
             game.setWebChromeClient(new WebChromeClient() {
                 @Override public boolean onConsoleMessage(ConsoleMessage message) {
-                    if(message.messageLevel()==ConsoleMessage.MessageLevel.ERROR) {
-                        String detail=message.message()+" ("+message.sourceId()+":"+message.lineNumber()+")";
-                        Log.e("ChaseAm",detail);
-                        if(!ready) runOnUiThread(()->startupFailure("JavaScript: "+detail));
-                    }
+                    String detail=message.message()+" ("+message.sourceId()+":"+message.lineNumber()+")";
+                    recordDiagnostic("CONSOLE "+message.messageLevel()+" · "+detail);
+                    // Console severity alone is not a startup failure. Uncaught errors,
+                    // rejected promises and renderer failures have explicit fatal paths.
+
                     return true;
                 }
             });
@@ -83,7 +86,9 @@ public final class MainActivity extends Activity {
                 @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest request) { return true; }
                 @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest request) {
                     Uri url=request.getUrl();
+                    recordDiagnostic("REQUEST "+request.getMethod()+" · "+url);
                     if(!"https".equals(url.getScheme())||!HOST.equals(url.getHost())||url.getPort()!=-1||!"GET".equals(request.getMethod())) return missing("Blocked non-local request");
+                    if(isOptionalBrowserIcon(request)) {recordDiagnostic("OPTIONAL ICON · 204");return new WebResourceResponse("image/x-icon",null,204,"No Content",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));}
                     String route=url.getPath();
                     if(route==null||!route.startsWith("/assets/")) return missing("Unknown route");
                     String file=route.substring(8);
@@ -92,16 +97,18 @@ public final class MainActivity extends Activity {
                     String mime=file.endsWith(".html")?"text/html":file.endsWith(".css")?"text/css":file.endsWith(".glb")?"model/gltf-binary":file.endsWith(".wav")?"audio/wav":"application/javascript";
                     try {
                         WebResourceResponse response=new WebResourceResponse(mime,(file.endsWith(".glb")||file.endsWith(".wav"))?null:"UTF-8",getAssets().open(file,android.content.res.AssetManager.ACCESS_STREAMING));
-                        response.setResponseHeaders(Collections.singletonMap("Cache-Control","no-store"));return response;
+                        response.setResponseHeaders(Collections.singletonMap("Cache-Control","no-store"));recordDiagnostic("LOCAL ASSET 200 · "+file+" · "+mime);return response;
                     } catch(IOException error) {
                         runOnUiThread(()->startupFailure("Missing packaged asset: "+file));return missing("Asset missing");
                     }
                 }
-                @Override public void onPageFinished(WebView view,String url) { if(!ready&&!failed) status.setText("Local page loaded. Initializing Babylon.js and the neighbourhood…"); }
+                @Override public void onPageFinished(WebView view,String url) { recordDiagnostic("PAGE FINISHED · "+url);if(!ready&&!failed) status.setText("Local page loaded. Initializing Babylon.js and the neighbourhood…"); }
                 @Override public void onReceivedError(WebView view,WebResourceRequest request,WebResourceError error) {
+                    if(isOptionalBrowserIcon(request)) return;
                     runOnUiThread(()->startupFailure("Local page error "+error.getErrorCode()+": "+error.getDescription()+" · "+request.getUrl().getPath()));
                 }
                 @Override public void onReceivedHttpError(WebView view,WebResourceRequest request,WebResourceResponse response) {
+                    if(isOptionalBrowserIcon(request)) return;
                     runOnUiThread(()->startupFailure("Local asset HTTP "+response.getStatusCode()+" · "+request.getUrl().getPath()));
                 }
                 @Override public boolean onRenderProcessGone(WebView view,RenderProcessGoneDetail detail) {
@@ -113,18 +120,41 @@ public final class MainActivity extends Activity {
             if(backgrounded)game.onPause();
         } catch(Exception error) { startupFailure("Android WebView initialization: "+error.getClass().getSimpleName()+": "+error.getMessage()); }
     }
+    // Browser metadata is optional; game HTML, scripts, models and audio remain fatal on failure.
+    private static boolean isOptionalBrowserIcon(WebResourceRequest request) {
+        Uri url=request.getUrl();
+        return LocalRequestPolicy.isOptionalIcon(request.isForMainFrame(), request.getMethod(),
+            url.getScheme(), url.getHost(), url.getPort(), url.getPath());
+    }
     private static WebResourceResponse missing(String reason) {
         return new WebResourceResponse("text/plain","UTF-8",404,"Not Found",Collections.emptyMap(),new ByteArrayInputStream(reason.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
     }
     private final class StartupBridge {
-        @JavascriptInterface public void ready() { runOnUiThread(()->{if(failed)return;ready=true;handler.removeCallbacks(watchdog);if(startup!=null)frame.removeView(startup);}); }
+        @JavascriptInterface public void ready() { runOnUiThread(()->{recordDiagnostic("READY · game menu initialized and first 3D frame rendered");if(failed)return;ready=true;handler.removeCallbacks(watchdog);if(startup!=null)frame.removeView(startup);}); }
+        @JavascriptInterface public void event(String detail) { recordDiagnostic("JS STAGE · "+detail); }
         @JavascriptInterface public void failed(String detail) { runOnUiThread(()->startupFailure(detail)); }
     }
+    private void recordDiagnostic(String text) {
+        for(int offset=0;offset<text.length();offset+=3000) Log.i("ChaseAm",text.substring(offset,Math.min(text.length(),offset+3000)));
+        runOnUiThread(()->{
+            sessionLog.append(android.os.SystemClock.elapsedRealtime()).append(" · ").append(text).append('\n');
+            if(sessionLog.length()>131072) sessionLog.delete(0,sessionLog.length()-131072);
+            if(diagnosticText!=null) diagnosticText.setText(diagnosticDetails());
+        });
+    }
+    private String diagnosticDetails() {
+        return "CHASE AM! · Startup diagnostics\n\n"+firstFailure+"\n\nSession log (last 128K characters; full console also sent to Logcat):\n"+sessionLog;
+    }
     private void startupFailure(String text) {
-        if(failed)return;failed=true;handler.removeCallbacks(watchdog);Log.e("ChaseAm",text);
+        recordDiagnostic("FAILURE · "+text);
+        if(failed)return;
+        firstFailure=text;failed=true;handler.removeCallbacks(watchdog);
         if(startup==null||startup.getParent()==null)showStartup(text);
         startup.removeAllViews();
-        TextView message=new TextView(this);message.setText("CHASE AM! · Startup diagnostics\n\n"+text+"\n\nAndroid "+Build.VERSION.RELEASE+" · "+Build.MANUFACTURER+" "+Build.MODEL+webViewVersion());message.setTextColor(Color.WHITE);message.setTextSize(17);message.setTextIsSelectable(true);startup.addView(message);
+        ScrollView scroll=new ScrollView(this);
+        diagnosticText=new TextView(this);diagnosticText.setText(diagnosticDetails());diagnosticText.setTextColor(Color.WHITE);diagnosticText.setTextSize(14);diagnosticText.setTextIsSelectable(true);scroll.addView(diagnosticText);
+        startup.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+        Button copy=new Button(this);copy.setText("COPY DIAGNOSTICS");copy.setOnClickListener(v->{android.content.ClipboardManager clipboard=(android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);clipboard.setPrimaryClip(android.content.ClipData.newPlainText("CHASE AM diagnostics",diagnosticDetails()));Toast.makeText(this,"Diagnostics copied",Toast.LENGTH_SHORT).show();});startup.addView(copy);
         Button retry=new Button(this);retry.setText("RESTART GAME");retry.setOnClickListener(v->openGame());startup.addView(retry);
         Button exit=new Button(this);exit.setText("CLOSE");exit.setOnClickListener(v->finish());startup.addView(exit);startup.bringToFront();
     }

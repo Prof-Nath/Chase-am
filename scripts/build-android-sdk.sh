@@ -11,13 +11,14 @@ python3 - "$build/AndroidManifest.xml" <<'PY'
 from pathlib import Path
 import sys
 text=Path('android/app/src/main/AndroidManifest.xml').read_text()
-text=text.replace('<manifest xmlns:android=', '<manifest package="com.theblues.chaseam.debug" xmlns:android=')
+text=text.replace('<manifest xmlns:android=', '<manifest package="com.theblues.chaseam.debug.beta4fix" xmlns:android=')
 text=text.replace('android:name=".MainActivity"','android:name="com.theblues.chaseam.MainActivity"')
 Path(sys.argv[1]).write_text(text)
 PY
 "$tools/aapt2" compile --dir android/app/src/main/res -o "$build/resources.zip"
-"$tools/aapt2" link -o "$build/unsigned.apk" -I "$platform" --manifest "$build/AndroidManifest.xml" --java "$build/gen" --min-sdk-version 26 --target-sdk-version 35 --version-code 13 --version-name 1.0-private-beta.4-repair --debug-mode "$build/resources.zip"
-javac -encoding UTF-8 -source 17 -target 17 -classpath "$platform" -d "$build/classes" android/app/src/main/java/com/theblues/chaseam/MainActivity.java
+"$tools/aapt2" link -o "$build/unsigned.apk" -I "$platform" --manifest "$build/AndroidManifest.xml" --java "$build/gen" --min-sdk-version 26 --target-sdk-version 35 --version-code 14 --version-name 1.0-private-beta.4.1-favicon --debug-mode "$build/resources.zip"
+find android/app/src/main/java -name '*.java' > "$build/java-sources.txt"
+javac -encoding UTF-8 -source 17 -target 17 -classpath "$platform" -d "$build/classes" @"$build/java-sources.txt"
 find "$build/classes" -name '*.class' > "$build/class-files.txt"
 "$tools/d8" --lib "$platform" --min-api 26 --output "$build/dex" @"$build/class-files.txt"
 python3 - "$build" <<'PY'
@@ -32,6 +33,6 @@ PY
 "$tools/zipalign" -f 4 "$build/unsigned.apk" "$build/aligned.apk"
 keystore="${CHASE_DEBUG_KEYSTORE:-$build/debug.keystore}"
 if [ ! -f "$keystore" ]; then keytool -genkeypair -keystore "$keystore" -storepass android -alias androiddebugkey -keypass android -dname 'CN=Android Debug,O=Android,C=US' -keyalg RSA -keysize 2048 -validity 10000; fi
-"$tools/apksigner" sign --ks "$keystore" --ks-pass pass:android --key-pass pass:android --out "$build/CHASE-AM-Beta4-repair-debug.apk" "$build/aligned.apk"
-"$tools/apksigner" verify --verbose --print-certs "$build/CHASE-AM-Beta4-repair-debug.apk"
-sha256sum "$build/CHASE-AM-Beta4-repair-debug.apk"
+"$tools/apksigner" sign --ks "$keystore" --ks-pass pass:android --key-pass pass:android --out "$build/CHASE-AM-Beta4.1-favicon-fix-debug.apk" "$build/aligned.apk"
+"$tools/apksigner" verify --verbose --print-certs "$build/CHASE-AM-Beta4.1-favicon-fix-debug.apk"
+sha256sum "$build/CHASE-AM-Beta4.1-favicon-fix-debug.apk"

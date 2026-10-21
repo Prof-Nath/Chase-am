@@ -4,11 +4,11 @@ android {
     namespace 'com.theblues.chaseam'
     compileSdk 35
     defaultConfig {
-        applicationId 'com.theblues.chaseam.debug'
+        applicationId 'com.theblues.chaseam.debug.beta4fix'
         minSdk 26
         targetSdk 35
-        versionCode 13
-        versionName '1.0-private-beta.4-repair'
+        versionCode 14
+        versionName '1.0-private-beta.4.1-favicon'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

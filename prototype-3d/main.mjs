@@ -21,8 +21,9 @@ import heroBytes from '../assets/characters/grab3d/hero.glb';
 import crowdBytes from '../assets/characters/grab3d/crowd.glb';
 const $=id=>document.getElementById(id),canvas=$('world');
 try{
- const engine=new Engine(canvas,false,{stencil:false,powerPreference:'low-power'},false);applyGraphics(engine,'low');
- const world=createWorld(engine);world.setQuality('low');const input=bindInput(canvas,$('joystick'),$('stick'),$('sprint'),$('assist'),$('brake')),audio=new ChaseAudio();
+ window.chaseStartup?.progress?.('Game module executing; creating WebGL engine');
+ const engine=new Engine(canvas,false,{stencil:false,powerPreference:'low-power'},false);applyGraphics(engine,'low');window.chaseStartup?.progress?.('Babylon WebGL engine initialized');
+ const world=createWorld(engine);let firstFrameRendered=false;window.chaseStartup?.progress?.('3D scene created');world.setQuality('low');const input=bindInput(canvas,$('joystick'),$('stick'),$('sprint'),$('assist'),$('brake')),audio=new ChaseAudio();
  audio.setTracks({explore:explorationTrack,chase:chaseTrack});
  bindControlSettings(input);
  const navigate=createWayfinder();let mapClock=0;
@@ -89,7 +90,8 @@ try{
    $('fps').textContent=Math.round(engine.getFps())+' FPS';
   }
   world.scene.render();
+  if(!firstFrameRendered){firstFrameRendered=true;window.chaseStartup?.progress?.('First 3D frame rendered');window.chaseStartup?.ready();}
  });
  $('loading').hidden=true;
- window.chaseStartup?.ready();
+ window.chaseStartup?.progress?.('Menu initialized; waiting for first rendered frame');
 }catch(error){$('loading').hidden=false;$('loading').textContent='3D could not start: '+error.message+'. Try a WebGL-capable browser, or use the Canvas fallback.';console.error(error);window.chaseStartup?.fail('Babylon initialization: '+error.message);}
