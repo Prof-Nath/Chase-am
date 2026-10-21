@@ -16,7 +16,7 @@ export function tickChaserMatch(g,input,dt,{population=[]}={}){
  const {runner,simulation}=g.hunt;simulation.elapsed+=dt;
  const ai=runnerInput(simulation,runner,dt,population);
  runner.game.status='running';runner.game.countdown=0;
- advanceRunner(runner.game,ai,dt,{population});
+ if(!g.externalRival)advanceRunner(runner.game,ai,dt,{population});
  g.seen=distance(g.player,g.bot)<22&&clearLine(g.player,g.bot);
  if(!grace){g.time=Math.max(0,g.time-dt);
   // A moving vehicle cannot tag: brake, dismount, and make contact on foot.

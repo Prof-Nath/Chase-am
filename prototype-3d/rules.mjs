@@ -13,7 +13,8 @@ export function clearLine(a,b,r=.04,vision=true){
  // Thin poles/trunks cannot conceal an entire human silhouette. Long walls can.
  return !boxes.some(c=>(!vision||c.h>1.1&&(c.w>.55||c.d>.55))&&segmentHitsBox(a,b,c,r));
 }
-const offsetX=bounds.x-1,offsetZ=bounds.z-1,W=offsetX*2+1,H=offsetZ*2+1,point=id=>({x:id%W-offsetX,z:Math.floor(id/W)-offsetZ}),nav=Array.from({length:W*H},(_,id)=>{const p=point(id);return !blocked(p.x,p.z,.4,false)});
+// Keep the dense on-foot navigation cache bounded to the inhabited district.
+const offsetX=81,offsetZ=85,W=offsetX*2+1,H=offsetZ*2+1,point=id=>({x:id%W-offsetX,z:Math.floor(id/W)-offsetZ}),nav=Array.from({length:W*H},(_,id)=>{const p=point(id);return !blocked(p.x,p.z,.4,false)});
 // World geometry is immutable. Cache each legal one-metre edge once, rather
 // than repeating wall ray tests for every agent's BFS. 1 byte per grid cell.
 const navLinks=new Uint8Array(W*H);
@@ -70,7 +71,7 @@ export function advanceRunner(state,input,dt,{population=[],observers=[],grace=f
  return {sprint};
 }
 export function chasers(state){return [{actor:state.bot,brain:state,id:0},...(state.extraChasers||[]).map(brain=>({actor:brain.actor,brain,id:brain.id}))];}
-function stepChaser(state,b,brain,sprint,dt){const p=state.player,d=distance(p,b),line=clearLine(b,p),hide=state.blend&&hideZones.some(h=>distance(p,h)<h.r),wasSeen=brain.seen;
+function stepChaser(state,b,brain,sprint,dt){if(state.externalRival&&b===state.bot)return;const p=state.player,d=distance(p,b),line=clearLine(b,p),hide=state.blend&&hideZones.some(h=>distance(p,h)<h.r),wasSeen=brain.seen;
  state.stats.closest=Math.min(state.stats.closest,d);
  brain.seen=d<state.tuning.sight&&line&&(wasSeen||d<3||(!hide&&!state.disguiseEffective));
  if(wasSeen&&!brain.seen)state.stats.breaks++;

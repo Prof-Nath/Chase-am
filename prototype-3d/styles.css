@@ -49,3 +49,18 @@
  #interaction-prompt{bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:32%;right:32%;width:auto;font-size:10px}
 }
 @media(max-height:360px){#vehicle-action{bottom:calc(env(safe-area-inset-bottom,0px) + 174px)}.signals #tactic{display:none}}
+/* Driving keeps pedals and interaction outside the thumb-stick area. */
+#driving-info{align-self:center;margin:4px 8px;padding:7px 12px;border:1px solid #e6c775;border-radius:8px;background:#112e37ed;color:#ffe3a0;font-size:12px;font-weight:800;max-width:94%;text-align:center}
+body.driving .actions{display:grid;grid-template-columns:repeat(2,76px);grid-template-rows:64px 56px 44px;gap:7px;right:calc(env(safe-area-inset-right,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 26px)}
+body.driving .actions button{width:76px;height:auto;font-size:14px;grid-row:auto;grid-column:auto;padding:6px}
+body.driving #gas{grid-column:2;grid-row:1/3;background:#eec25c;color:#102d33;font-size:23px}
+body.driving #brake{grid-column:1;grid-row:1;height:auto;background:#cf6b52;color:white}
+body.driving #reverse{grid-column:1;grid-row:2;background:#345c68}
+body.driving #center{grid-column:1;grid-row:3;font-size:10px}
+body.driving #recover{grid-column:2;grid-row:3;font-size:10px}
+body.driving #vehicle-action{right:calc(env(safe-area-inset-right,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 215px);width:159px;min-height:48px;font-size:13px}
+body.driving #interaction-prompt{bottom:calc(env(safe-area-inset-bottom,0px) + 270px);right:14px;left:auto;width:159px}
+body.driving #joystick{bottom:calc(env(safe-area-inset-bottom,0px) + 55px)}
+body.driving .signals #tactic{max-width:60%;font-size:10px}
+@media(orientation:landscape) and (max-height:560px){body.driving #driving-info{margin:0 170px;font-size:10px;padding:4px 8px}body.driving #interaction-prompt{bottom:8px;left:30%;right:30%;width:auto}body.driving #wayfinder{top:62px;left:12px;right:auto;width:94px}body.driving #joystick{width:128px;height:128px;bottom:25px}body.driving .identity{margin:0 175px}body.driving .identity #objective{display:block;font-size:9px}}
+@media(max-height:370px){body.driving .actions{grid-template-rows:48px 44px 36px;bottom:15px}body.driving #vehicle-action{bottom:160px;min-height:40px}body.driving #wayfinder{display:none}}

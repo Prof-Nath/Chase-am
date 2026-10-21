@@ -43,7 +43,8 @@ export class ChaseAudio{
    if(!this.musicData&&f.level===3&&s%4===0){this.sample('kick',t,.16);this.sample('kick',t+.11,.10);}
    this.step++;this.next+=60/f.tempo/4;
   }
-  if(this.lastPosition&&match.countdown<=0){const d=Math.hypot(match.player.x-this.lastPosition.x,match.player.z-this.lastPosition.z);if(d<2)this.travel+=d;if(this.travel>(match.player.speed>6.8?1.6:1.35)){this.sample('step',now,.15);this.travel=0;}}
+  if(match.inVehicle&&match.countdown<=0&&now>(this.nextEngine||0)){this.tone(48+(match.player.speed||0)*3.7,now,.22,.023,52+(match.player.speed||0)*3.7);this.nextEngine=now+.2;}
+  if(!match.inVehicle&&this.lastPosition&&match.countdown<=0){const d=Math.hypot(match.player.x-this.lastPosition.x,match.player.z-this.lastPosition.z);if(d<2)this.travel+=d;if(this.travel>(match.player.speed>6.8?1.6:1.35)){this.sample('step',now,.15);this.travel=0;}}
   this.lastPosition={x:match.player.x,z:match.player.z};
   if(now>this.nextAmbient){this.sample('ambient',now,.08);this.tone(1450,now+.12,.10,.018,1920);this.tone(1800,now+.30,.08,.012,1500);this.nextAmbient=now+7;}
  }

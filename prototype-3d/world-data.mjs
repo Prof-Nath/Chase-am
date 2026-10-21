@@ -1,5 +1,5 @@
 // Fictional Nigerian-inspired Unity District. Distances are metres on X/Z.
-export const bounds={x:82,z:86};
+export const bounds={x:128,z:650};
 export const roads=[{id:'unity-road',x:0,z:0,w:8,d:88},{id:'market-road',x:0,z:8,w:80,d:7},
  {id:'north-link',x:0,z:-32,w:60,d:5},{id:'south-link',x:0,z:34,w:60,d:6},
  {id:'west-link',x:-27,z:1,w:6,d:66},{id:'east-link',x:27,z:1,w:6,d:66},
@@ -7,6 +7,10 @@ export const roads=[{id:'unity-road',x:0,z:0,w:8,d:88},{id:'market-road',x:0,z:8
  {id:'outer-west',x:-45,z:-1,w:6,d:100},{id:'outer-east',x:45,z:-1,w:6,d:100},
  {id:'market-extension',x:39,z:8,w:24,d:7},{id:'ayo-extension',x:-39,z:-32,w:24,d:5},
  {id:'south-connection',x:0,z:41,w:8,d:16},{id:'north-connection',x:0,z:-42,w:8,d:16}];
+// The same ground-level exits join the long expressway to the existing district.
+roads.push({id:'express-east',x:110,z:0,w:20,d:1040,highway:true},
+ {id:'express-west',x:-110,z:0,w:20,d:1040,highway:true},
+ ...[8,-48,46].flatMap(z=>[-1,1].map(side=>({id:'exit-'+side+'-'+z,x:side*87,z,w:46,d:10,exit:true}))));
 // Extension streets join the old ring at four junctions; no isolated scenery islands.
 roads.push({id:'western-avenue',x:-64,z:0,w:8,d:144},{id:'eastern-avenue',x:64,z:0,w:8,d:144},
  {id:'north-avenue',x:0,z:-70,w:136,d:8},{id:'south-avenue',x:0,z:70,w:136,d:8},
@@ -67,6 +71,11 @@ export const props=[{x:-3.5,z:-1,w:1.1,d:1.3,h:1.1},{x:3.5,z:13,w:1,d:1.5,h:1.2}
  ...[[-21,-1],[-21,2],[5,28]].map(([x,z])=>({x,z,w:.5,d:.5,h:.6,stool:true})),
  ...[[-24,-26],[24,-25],[-24,24],[24,28],[-23,-13],[24,0],[-26,0]].map(([x,z])=>({x,z,w:.45,d:.45,h:3.4,tree:true}))];
 export const kekes=[{id:'start-rank',x:2,z:-9,w:2.25,d:3,h:2.1,parked:true,drivable:true},{id:'junction-rank',x:32,z:8,w:2.25,d:3,h:2.1,parked:true,drivable:true}];
+kekes.push({id:'chaser-rank',x:0,z:-30,heading:Math.PI,w:2.25,d:3,h:2.1,parked:true,drivable:true},
+ {id:'express-rank',x:108,z:-360,w:2.25,d:3,h:2.1,parked:true,drivable:true},
+ {id:'rival-express',x:112,z:-410,w:2.25,d:3,h:2.1,parked:true,drivable:true},
+ {id:'market-exit-rank',x:85,z:8,w:2.25,d:3,h:2.1,parked:true,drivable:true,heading:Math.PI/2},
+ {id:'west-express-rank',x:-108,z:-240,w:2.25,d:3,h:2.1,parked:true,drivable:true,heading:Math.PI});
 export const keke=kekes[0];
 export const changingPoints=[{id:'tailor-rack',x:12,z:-14.2,r:1.7,label:'AUNTY TAILOR · CHANGE CLOTHES'},{id:'market-rack',x:15,z:23.5,r:1.6,label:'MARKET OUTFIT STALL'}];
 export const hideZones=[{x:13,z:-7,r:2.2,label:'shop shelves'},{x:14,z:25,r:2.8,label:'market corner'},{x:-22,z:-4,r:2.4,label:'side alley'},
