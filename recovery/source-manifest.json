@@ -20,69 +20,6 @@
       "text": true
     },
     {
-      "path": "Build-Android-Beta.cmd",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "5de84b31b672199d4966875214c808e0682bcc87",
-      "size": 293,
-      "sha256": "c0ae40bfdf136b9e265a1492f6fbeda8d8fbbc0ec583b617beee7c1cbe7fc77d",
-      "text": true
-    },
-    {
-      "path": "CONTINUE_WORK.md",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "56a2fd5ec028f9936ea0a615ca9016814d088372",
-      "size": 5140,
-      "sha256": "fb448727e6f1d83eb60088e76f7d6ca29a8aba4e29a2d15efcb8be52f819f3da",
-      "text": true
-    },
-    {
-      "path": "README.md",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "d406ebf0cce6ecfe1dcd963a1c84f2147205fbc1",
-      "size": 8146,
-      "sha256": "4c7300ad875fc42701f6fdeacc30a5d1995a3e0b1d90c1414a085e797b6ce9a2",
-      "text": true
-    },
-    {
-      "path": "START-WINDOWS.bat",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "aa1c2088cc643bc3f90c8608dd2c0fee72af2926",
-      "size": 51,
-      "sha256": "07a27d25bde29032017386e95b38c34aac7e58bbf3f8f3b81105441af8330506",
-      "text": true
-    },
-    {
-      "path": "Start-Connected-Test.cmd",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "45632d131332f4371a7770798b218ba1ee8b6551",
-      "size": 556,
-      "sha256": "e4dcb416520e72d09de3a3bbca6be66d253c248464c7583eace7ec0632e015fd",
-      "text": true
-    },
-    {
-      "path": "Start-Phone-Test.cmd",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "2bc48d8509dc21c275384251d62f0dd17c5bc7dc",
-      "size": 62,
-      "sha256": "30455de5154d22379f4d22be6b617e8240e9ea56bb6406e6821abb260f819c7c",
-      "text": true
-    },
-    {
-      "path": "WORK_HANDOFF.md",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "74d68060bd5623a0b823b885dbefc8d28fc39a09",
-      "size": 4602,
-      "sha256": "35ddcd24e64a73cd3e9f8a38e76ac8dc92cb83221e5ce92528abc5c1b110a87e",
-      "text": true
-    },
-    {
       "path": "android/app/build.gradle",
       "mode": "100644",
       "type": "blob",
@@ -227,15 +164,6 @@
       "text": true
     },
     {
-      "path": "assets/characters/grab3d/LICENSE.txt",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "ddce288183040051874aadcdc5a902945950ab0d",
-      "size": 665,
-      "sha256": "a15412842aa03ed7746551767e80808a9303edbbca02a06cfbcf354dfbd0ad27",
-      "text": true
-    },
-    {
       "path": "assets/characters/grab3d/crowd.glb",
       "mode": "100644",
       "type": "blob",
@@ -254,12 +182,30 @@
       "text": false
     },
     {
+      "path": "assets/characters/grab3d/LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddce288183040051874aadcdc5a902945950ab0d",
+      "size": 665,
+      "sha256": "a15412842aa03ed7746551767e80808a9303edbbca02a06cfbcf354dfbd0ad27",
+      "text": true
+    },
+    {
       "path": "assets/characters/grab3d/manifest.json",
       "mode": "100644",
       "type": "blob",
       "sha": "59daf7d93195732c701de8fc1e8f88d40c3381c0",
       "size": 1055,
       "sha256": "f237e2f3964df49be319b45053a5f643f8054aba09776b317a7ea3d5d5e31a37",
+      "text": true
+    },
+    {
+      "path": "assets/characters/quaternius/Animation-License.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82f86ca5040ab545e31a904133747336cbdd0576",
+      "size": 332,
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
       "text": true
     },
     {
@@ -272,12 +218,21 @@
       "text": true
     },
     {
-      "path": "assets/characters/quaternius/Animation-License.txt",
+      "path": "assets/characters/quaternius/chase-runner.glb",
       "mode": "100644",
       "type": "blob",
-      "sha": "82f86ca5040ab545e31a904133747336cbdd0576",
-      "size": 332,
-      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+      "sha": "a29905a5463105cf4ea360f0795a9cd26492950a",
+      "size": 1298072,
+      "sha256": "d61bae794f47fa9084d3dd861a47a77bc88055bb66771c45b7a94d44e4cbc71c",
+      "text": false
+    },
+    {
+      "path": "assets/characters/quaternius/grounding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7f236a4c07d181b45b0857b4193ccffb34f7f11",
+      "size": 3964,
+      "sha256": "f1ab7d949dd58e4fd6457d6b8e161d1579b6dca48b5d75d652b0643d70a5fff6",
       "text": true
     },
     {
@@ -371,21 +326,21 @@
       "text": false
     },
     {
-      "path": "assets/characters/quaternius/chase-runner.glb",
+      "path": "Build-Android-Beta.cmd",
       "mode": "100644",
       "type": "blob",
-      "sha": "a29905a5463105cf4ea360f0795a9cd26492950a",
-      "size": 1298072,
-      "sha256": "d61bae794f47fa9084d3dd861a47a77bc88055bb66771c45b7a94d44e4cbc71c",
-      "text": false
+      "sha": "5de84b31b672199d4966875214c808e0682bcc87",
+      "size": 293,
+      "sha256": "c0ae40bfdf136b9e265a1492f6fbeda8d8fbbc0ec583b617beee7c1cbe7fc77d",
+      "text": true
     },
     {
-      "path": "assets/characters/quaternius/grounding.json",
+      "path": "CONTINUE_WORK.md",
       "mode": "100644",
       "type": "blob",
-      "sha": "c7f236a4c07d181b45b0857b4193ccffb34f7f11",
-      "size": 3964,
-      "sha256": "f1ab7d949dd58e4fd6457d6b8e161d1579b6dca48b5d75d652b0643d70a5fff6",
+      "sha": "56a2fd5ec028f9936ea0a615ca9016814d088372",
+      "size": 5140,
+      "sha256": "fb448727e6f1d83eb60088e76f7d6ca29a8aba4e29a2d15efcb8be52f819f3da",
       "text": true
     },
     {
@@ -560,42 +515,6 @@
       "text": true
     },
     {
-      "path": "docs/GITHUB_BACKUP.md",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "647da882e0d3f84f44775e47919d0ede9c59b188",
-      "size": 1363,
-      "sha256": "8fa8feb7e17bf9d38c6982858a19485c9fbc91802fc99a01677fdf4ffdc32fad",
-      "text": true
-    },
-    {
-      "path": "docs/NEXT_STEPS.md",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "b8897a24f9360e4b308b15678745f7d7dc7e69ae",
-      "size": 1371,
-      "sha256": "66b03f55951ce9b249f285f73c427be2a9933af895ed847418bb994227a79060",
-      "text": true
-    },
-    {
-      "path": "docs/TEST_REPORT.md",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "92e34cf155b68334e3b3abeac21d951ade5ee538",
-      "size": 3400,
-      "sha256": "7c55cada8ff1d9610608e51a315bc5318f5678d66b343587fb739b2f893f2278",
-      "text": true
-    },
-    {
-      "path": "docs/TEST_REPORT_0.3.md",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "4c35f0b674e995fe3eb10f5d8e23d61e23bbeb60",
-      "size": 4693,
-      "sha256": "7991bbe683c1d291ff77d5d3531efedab2efe37ed63bb447fafbd432dd38cccb",
-      "text": true
-    },
-    {
       "path": "docs/beta/ANDROID_ACCEPTANCE.md",
       "mode": "100644",
       "type": "blob",
@@ -641,6 +560,24 @@
       "text": true
     },
     {
+      "path": "docs/GITHUB_BACKUP.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "647da882e0d3f84f44775e47919d0ede9c59b188",
+      "size": 1363,
+      "sha256": "8fa8feb7e17bf9d38c6982858a19485c9fbc91802fc99a01677fdf4ffdc32fad",
+      "text": true
+    },
+    {
+      "path": "docs/NEXT_STEPS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8897a24f9360e4b308b15678745f7d7dc7e69ae",
+      "size": 1371,
+      "sha256": "66b03f55951ce9b249f285f73c427be2a9933af895ed847418bb994227a79060",
+      "text": true
+    },
+    {
       "path": "docs/recovery-20261020/ANDROID-VALIDATION.json",
       "mode": "100644",
       "type": "blob",
@@ -668,12 +605,21 @@
       "text": true
     },
     {
-      "path": "docs/visual-sprint1/HANDOFF.md",
+      "path": "docs/TEST_REPORT_0.3.md",
       "mode": "100644",
       "type": "blob",
-      "sha": "5f7766123486e76055dc4f1e4aa1cfb83371fc9e",
-      "size": 6306,
-      "sha256": "117c5476a6c6b4b99dea54295b081c60827b41a5e32343964752486cefb3912a",
+      "sha": "4c35f0b674e995fe3eb10f5d8e23d61e23bbeb60",
+      "size": 4693,
+      "sha256": "7991bbe683c1d291ff77d5d3531efedab2efe37ed63bb447fafbd432dd38cccb",
+      "text": true
+    },
+    {
+      "path": "docs/TEST_REPORT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92e34cf155b68334e3b3abeac21d951ade5ee538",
+      "size": 3400,
+      "sha256": "7c55cada8ff1d9610608e51a315bc5318f5678d66b343587fb739b2f893f2278",
       "text": true
     },
     {
@@ -713,6 +659,15 @@
       "text": true
     },
     {
+      "path": "docs/visual-sprint1/HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f7766123486e76055dc4f1e4aa1cfb83371fc9e",
+      "size": 6306,
+      "sha256": "117c5476a6c6b4b99dea54295b081c60827b41a5e32343964752486cefb3912a",
+      "text": true
+    },
+    {
       "path": "game.js",
       "mode": "100644",
       "type": "blob",
@@ -728,24 +683,6 @@
       "sha": "8b2a3ecc3a8461a5f767f2ed1f8eea6b040a56a2",
       "size": 4605,
       "sha256": "b9387c73b94626ca5b4c8b39b57c0a56d58d9545e54edc266bff58fc16169a69",
-      "text": true
-    },
-    {
-      "path": "network-lab/CONNECTED_1.0.md",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "fa7ce3244428ef3a2fec040d5bb875846fd0e9fa",
-      "size": 5652,
-      "sha256": "3540e4fcd1d7a0139c5f81ab6ca2137bbde79362bfed04b26c32238f39ad8c0b",
-      "text": true
-    },
-    {
-      "path": "network-lab/README.md",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "b576691b8087f2e78765ddc0a1b14b4c398b515a",
-      "size": 1812,
-      "sha256": "7b73c8143b77b50c8c4e6edc0c50ccf12d85d4ec97b980742635a7f3f415fd16",
       "text": true
     },
     {
@@ -773,6 +710,15 @@
       "sha": "9ef7e9e8adaf79037e4f615cfc8a58b35075faae",
       "size": 3558,
       "sha256": "bac672e457ed3ad31ce385bdb20756ac21798dd9f859f1e3811ddc9d482a2d0e",
+      "text": true
+    },
+    {
+      "path": "network-lab/CONNECTED_1.0.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa7ce3244428ef3a2fec040d5bb875846fd0e9fa",
+      "size": 5652,
+      "sha256": "3540e4fcd1d7a0139c5f81ab6ca2137bbde79362bfed04b26c32238f39ad8c0b",
       "text": true
     },
     {
@@ -809,6 +755,15 @@
       "sha": "0edb58503855e8b445e025c850351a8589097ab0",
       "size": 234,
       "sha256": "ad6a9a7d6138e7707fe3acf84b2140b0202e54698857aa59aa64a60ffaa139f0",
+      "text": true
+    },
+    {
+      "path": "network-lab/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b576691b8087f2e78765ddc0a1b14b4c398b515a",
+      "size": 1812,
+      "sha256": "7b73c8143b77b50c8c4e6edc0c50ccf12d85d4ec97b980742635a7f3f415fd16",
       "text": true
     },
     {
@@ -857,13 +812,60 @@
       "text": true
     },
     {
-      "path": "prototype-3d/README.md",
+      "path": "preserved/canvas-0.3.html",
       "mode": "100644",
       "type": "blob",
-      "sha": "1ac4f3e69eab49b365992a44b8ce887da280b43c",
-      "size": 1357,
-      "sha256": "69775fa2a9034281d2646283c6c791df730faa6821a9241cca0e58a88e928f43",
-      "text": true
+      "sha": "965847e0dbe15fd696963d5c8980439b29f8e895",
+      "size": 46361,
+      "sha256": "103164ef7e73fdd94362825b138e52c5e2ff080084c47b3a12ae92b2a0ae5354"
+    },
+    {
+      "path": "preserved/safe-chase-0.9.1.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21b3a948f8fc40632668c02ca4e8f7ba2104dfb9",
+      "size": 4732602,
+      "sha256": "2ddfcfae56b1b439503469c72da3d75e3b2c2cb4b621218464b57c4b516f9e54"
+    },
+    {
+      "path": "preserved/safe-chase-0.9.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acb18a49e98b88050f012aaf0a7ebb36150e041e",
+      "size": 1688075,
+      "sha256": "03861e1fac1f0def3256734639d9fcb693b5a5d8f81843161e33bb67990c6813"
+    },
+    {
+      "path": "preserved/solo-chase-0.8.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e5caf963ca220ef8c8a772db4b503f11aaeb4e9",
+      "size": 1680446,
+      "sha256": "4edc08fbdd9e2fa76d5abc64d77909f11ed754a4d487008f0b30ad6381fd3ce1"
+    },
+    {
+      "path": "preserved/street-chase-0.7.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59be59c71c0b9aa8f507478fcfd373dc140686c2",
+      "size": 1671910,
+      "sha256": "68ebc8993cfa6439e881cae7183c0aba553791c17ebf3e5b56aedd92fa2c568c"
+    },
+    {
+      "path": "preserved/third-person-0.5.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33cf5ad9dbe98f90daf41c7d169926420443a0e7",
+      "size": 1641131,
+      "sha256": "581ecc2dcfae817ab5f8e9b1e0d3c00901b58af94dd60693752f433f298c6c46"
+    },
+    {
+      "path": "preserved/unity-0.6.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f75651d8a7c69e9f3379104d9f79fa116935aab",
+      "size": 1649586,
+      "sha256": "a22fa1b0c967252e36f48637dc0a90dcb9040c4245932960ad901e7c39bf5581"
     },
     {
       "path": "prototype-3d/audio.mjs",
@@ -980,6 +982,15 @@
       "sha": "e3f5b661f8fc8d4355a0b0c6c22f09b299e74c28",
       "size": 2019,
       "sha256": "3563c7bd717b6212b3e835f1ad6cd9b47bc4ddf342c14b22b1c284609d73b217",
+      "text": true
+    },
+    {
+      "path": "prototype-3d/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ac4f3e69eab49b365992a44b8ce887da280b43c",
+      "size": 1357,
+      "sha256": "69775fa2a9034281d2646283c6c791df730faa6821a9241cca0e58a88e928f43",
       "text": true
     },
     {
@@ -1307,6 +1318,15 @@
       "text": true
     },
     {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d406ebf0cce6ecfe1dcd963a1c84f2147205fbc1",
+      "size": 8146,
+      "sha256": "4c7300ad875fc42701f6fdeacc30a5d1995a3e0b1d90c1414a085e797b6ce9a2",
+      "text": true
+    },
+    {
       "path": "scripts/audit-offline-apk.py",
       "mode": "100644",
       "type": "blob",
@@ -1478,6 +1498,33 @@
       "text": true
     },
     {
+      "path": "Start-Connected-Test.cmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45632d131332f4371a7770798b218ba1ee8b6551",
+      "size": 556,
+      "sha256": "e4dcb416520e72d09de3a3bbca6be66d253c248464c7583eace7ec0632e015fd",
+      "text": true
+    },
+    {
+      "path": "Start-Phone-Test.cmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bc48d8509dc21c275384251d62f0dd17c5bc7dc",
+      "size": 62,
+      "sha256": "30455de5154d22379f4d22be6b617e8240e9ea56bb6406e6821abb260f819c7c",
+      "text": true
+    },
+    {
+      "path": "START-WINDOWS.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa1c2088cc643bc3f90c8608dd2c0fee72af2926",
+      "size": 51,
+      "sha256": "07a27d25bde29032017386e95b38c34aac7e58bbf3f8f3b81105441af8330506",
+      "text": true
+    },
+    {
       "path": "styles.css",
       "mode": "100644",
       "type": "blob",
@@ -1539,71 +1586,31 @@
       "size": 9689,
       "sha256": "3f51d8771e280c0c77401c3af6235f3beee83646b4e33c69c4c88f60dc75bdb4",
       "text": true
+    },
+    {
+      "path": "WORK_HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74d68060bd5623a0b823b885dbefc8d28fc39a09",
+      "size": 4602,
+      "sha256": "35ddcd24e64a73cd3e9f8a38e76ac8dc92cb83221e5ce92528abc5c1b110a87e",
+      "text": true
     }
   ],
-  "omitted_from_native_snapshot": [
-    {
-      "path": "preserved/canvas-0.3.html",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "965847e0dbe15fd696963d5c8980439b29f8e895",
-      "size": 46361,
-      "sha256": "103164ef7e73fdd94362825b138e52c5e2ff080084c47b3a12ae92b2a0ae5354"
-    },
-    {
-      "path": "preserved/safe-chase-0.9.1.html",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "21b3a948f8fc40632668c02ca4e8f7ba2104dfb9",
-      "size": 4732602,
-      "sha256": "2ddfcfae56b1b439503469c72da3d75e3b2c2cb4b621218464b57c4b516f9e54"
-    },
-    {
-      "path": "preserved/safe-chase-0.9.html",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "acb18a49e98b88050f012aaf0a7ebb36150e041e",
-      "size": 1688075,
-      "sha256": "03861e1fac1f0def3256734639d9fcb693b5a5d8f81843161e33bb67990c6813"
-    },
-    {
-      "path": "preserved/solo-chase-0.8.html",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "5e5caf963ca220ef8c8a772db4b503f11aaeb4e9",
-      "size": 1680446,
-      "sha256": "4edc08fbdd9e2fa76d5abc64d77909f11ed754a4d487008f0b30ad6381fd3ce1"
-    },
-    {
-      "path": "preserved/street-chase-0.7.html",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "59be59c71c0b9aa8f507478fcfd373dc140686c2",
-      "size": 1671910,
-      "sha256": "68ebc8993cfa6439e881cae7183c0aba553791c17ebf3e5b56aedd92fa2c568c"
-    },
-    {
-      "path": "preserved/third-person-0.5.html",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "33cf5ad9dbe98f90daf41c7d169926420443a0e7",
-      "size": 1641131,
-      "sha256": "581ecc2dcfae817ab5f8e9b1e0d3c00901b58af94dd60693752f433f298c6c46"
-    },
-    {
-      "path": "preserved/unity-0.6.html",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "9f75651d8a7c69e9f3379104d9f79fa116935aab",
-      "size": 1649586,
-      "sha256": "a22fa1b0c967252e36f48637dc0a90dcb9040c4245932960ad901e7c39bf5581"
-    }
-  ],
+  "omitted_from_native_snapshot": [],
   "history_commit_count": 25,
   "history_blobs_scanned": 391,
   "credential_marker_findings": 0,
-  "description": "Native source snapshot from e7507b3; original history is preserved separately in the complete Git bundle.",
-  "excluded_generated_paths": [
+  "retained_build_inputs": [
+    "preserved/canvas-0.3.html",
+    "preserved/safe-chase-0.9.1.html",
+    "preserved/safe-chase-0.9.html",
+    "preserved/solo-chase-0.8.html",
+    "preserved/street-chase-0.7.html",
+    "preserved/third-person-0.5.html",
+    "preserved/unity-0.6.html"
+  ],
+  "excluded_untracked_outputs": [
     "node_modules/",
     "dist/",
     "android/app/build/",
@@ -1615,6 +1622,7 @@
   "history_bundle": {
     "sha256": "b2fa7d783961fa33dd306ff5d829ab06929fd7d830d5abdf37185d9cabdb8052",
     "bytes": 19749142,
-    "commit_count": 25
+    "commit_count": 25,
+    "storage": "base64 parts listed in history-manifest.json"
   }
 }

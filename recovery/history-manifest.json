@@ -1,0 +1,30 @@
+{
+  "source_checkpoint": "e7507b3720d417d5f8217a805ac2d3c014673877",
+  "original_branch": "work/android-repair-recovered-20261020",
+  "commit_count": 25,
+  "bundle_bytes": 19749142,
+  "bundle_sha256": "b2fa7d783961fa33dd306ff5d829ab06929fd7d830d5abdf37185d9cabdb8052",
+  "encoded_bytes": 26332192,
+  "parts": [
+    {
+      "name": "history.bundle.b64.part-000",
+      "encoded_bytes": 8000000,
+      "git_blob_sha": "8d8289dd171a39524ea8d4747d625e5cfeecef11"
+    },
+    {
+      "name": "history.bundle.b64.part-001",
+      "encoded_bytes": 8000000,
+      "git_blob_sha": "2c7714e7c3be3211b1990341efc7b4114048cb70"
+    },
+    {
+      "name": "history.bundle.b64.part-002",
+      "encoded_bytes": 8000000,
+      "git_blob_sha": "bc90b882d7b91bb2f4379874d714e06291912d24"
+    },
+    {
+      "name": "history.bundle.b64.part-003",
+      "encoded_bytes": 2332192,
+      "git_blob_sha": "3e354e793689a0771c96b7e53a75cd52c0d0803d"
+    }
+  ]
+}
