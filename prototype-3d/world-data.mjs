@@ -1,5 +1,7 @@
-// Fictional Nigerian-inspired Unity District. Distances are metres on X/Z.
-export const bounds={x:82,z:86};
+// Fictional Nigerian-inspired Unity District plus its connected expressway. Distances are metres on X/Z.
+export const bounds={x:145,z:190};
+// Keep on-foot navigation planning focused on the dense playable district; outside it, the connected road remains walkable.
+export const navigationBounds={x:82,z:86};
 export const roads=[{id:'unity-road',x:0,z:0,w:8,d:88},{id:'market-road',x:0,z:8,w:80,d:7},
  {id:'north-link',x:0,z:-32,w:60,d:5},{id:'south-link',x:0,z:34,w:60,d:6},
  {id:'west-link',x:-27,z:1,w:6,d:66},{id:'east-link',x:27,z:1,w:6,d:66},
@@ -13,7 +15,12 @@ roads.push({id:'western-avenue',x:-64,z:0,w:8,d:144},{id:'eastern-avenue',x:64,z
  {id:'market-cross',x:0,z:8,w:136,d:8},{id:'north-cross',x:0,z:-48,w:136,d:7},
  {id:'south-cross',x:0,z:46,w:136,d:7},{id:'north-main',x:0,z:-59,w:8,d:24},
  {id:'south-main',x:0,z:59,w:8,d:24},{id:'north-west-cut',x:-27,z:-59,w:4,d:22},
- {id:'south-east-cut',x:27,z:59,w:4,d:22});
+ {id:'south-east-cut',x:27,z:59,w:4,d:22},
+ // Long Lagos-inspired outer expressway connected through the north-side feeder.
+ {id:'expressway-feeder',x:0,z:-108,w:16,d:78},
+ {id:'north-expressway',x:0,z:-148,w:270,d:24},
+ {id:'expressway-east-ramp',x:78,z:-108,w:14,d:78},
+ {id:'expressway-west-ramp',x:-78,z:-108,w:14,d:78});
 export const buildings=[
  {id:'adeola',x:-11,z:-22,w:12,d:12,h:4.8,color:'#d99b76',label:'ADEOLA COMPOUND'},
  {id:'unity',x:-12,z:-4,w:14,d:12,h:4.2,color:'#88a9a1',label:'UNITY COURT'},
@@ -66,8 +73,19 @@ export const props=[{x:-3.5,z:-1,w:1.1,d:1.3,h:1.1},{x:3.5,z:13,w:1,d:1.5,h:1.2}
  ...[[-20,-8],[-20,16],[19,-9],[32,1]].map(([x,z])=>({x,z,w:.65,d:.65,h:1.02,drum:true})),
  ...[[-21,-1],[-21,2],[5,28]].map(([x,z])=>({x,z,w:.5,d:.5,h:.6,stool:true})),
  ...[[-24,-26],[24,-25],[-24,24],[24,28],[-23,-13],[24,0],[-26,0]].map(([x,z])=>({x,z,w:.45,d:.45,h:3.4,tree:true}))];
-export const kekes=[{id:'start-rank',x:2,z:-9,w:2.25,d:3,h:2.1,parked:true,drivable:true},{id:'junction-rank',x:32,z:8,w:2.25,d:3,h:2.1,parked:true,drivable:true}];
+export const kekes=[
+ {id:'start-rank',x:2,z:-9,w:2.25,d:3,h:2.1,parked:true,drivable:true,heading:0},
+ {id:'junction-rank',x:32,z:8,w:2.25,d:3,h:2.1,parked:true,drivable:true,heading:Math.PI/2},
+ {id:'feeder-rank',x:2,z:-77,w:2.25,d:3,h:2.1,parked:true,drivable:true,heading:Math.PI},
+ {id:'expressway-rival',x:48,z:-148,w:2.25,d:3,h:2.1,parked:true,drivable:true,heading:-Math.PI/2},
+ {id:'expressway-spare',x:-48,z:-145,w:2.25,d:3,h:2.1,parked:true,drivable:true,heading:Math.PI/2},
+ {id:'expressway-spare-west',x:-66,z:-151,w:2.25,d:3,h:2.1,parked:true,drivable:true,heading:Math.PI/2}
+];
 export const keke=kekes[0];
+export const vehicleCoins=[
+ ...[-126,-110,-94,-78,-62,-46,-30,-14,2,18,34,50,66,82,98,114].map((x,i)=>({id:'express-'+i,x,z:-148})),
+ ...[-126,-112,-98,-84].map((z,i)=>({id:'feeder-'+i,x:0,z}))
+];
 export const changingPoints=[{id:'tailor-rack',x:12,z:-14.2,r:1.7,label:'AUNTY TAILOR · CHANGE CLOTHES'},{id:'market-rack',x:15,z:23.5,r:1.6,label:'MARKET OUTFIT STALL'}];
 export const hideZones=[{x:13,z:-7,r:2.2,label:'shop shelves'},{x:14,z:25,r:2.8,label:'market corner'},{x:-22,z:-4,r:2.4,label:'side alley'},
  {x:-37,z:-11,r:1.3,label:'compound courtyard'},{x:34,z:13,r:1.4,label:'bus-stop shelter'},{x:23,z:29,r:1.3,label:'market back lane'},
