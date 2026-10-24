@@ -1,5 +1,5 @@
 // Rendering-independent X/Z gameplay rules, adapted from the preserved Canvas chase.
-import {bounds,boxes,hideZones} from './world-data.mjs';
+import {bounds,navigationBounds,boxes,hideZones} from './world-data.mjs';
 import {nearbyChangingPoint,burnOutfit,outfits} from './disguise.mjs';
 import {createSafety,tickSafety,captureProtected,safeZones} from './safe-zones.mjs';
 export const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
@@ -13,7 +13,7 @@ export function clearLine(a,b,r=.04,vision=true){
  // Thin poles/trunks cannot conceal an entire human silhouette. Long walls can.
  return !boxes.some(c=>(!vision||c.h>1.1&&(c.w>.55||c.d>.55))&&segmentHitsBox(a,b,c,r));
 }
-const offsetX=bounds.x-1,offsetZ=bounds.z-1,W=offsetX*2+1,H=offsetZ*2+1,point=id=>({x:id%W-offsetX,z:Math.floor(id/W)-offsetZ}),nav=Array.from({length:W*H},(_,id)=>{const p=point(id);return !blocked(p.x,p.z,.4,false)});
+const offsetX=navigationBounds.x-1,offsetZ=navigationBounds.z-1,W=offsetX*2+1,H=offsetZ*2+1,point=id=>({x:id%W-offsetX,z:Math.floor(id/W)-offsetZ}),nav=Array.from({length:W*H},(_,id)=>{const p=point(id);return !blocked(p.x,p.z,.4,false)});
 // World geometry is immutable. Cache each legal one-metre edge once, rather
 // than repeating wall ray tests for every agent's BFS. 1 byte per grid cell.
 const navLinks=new Uint8Array(W*H);
@@ -41,10 +41,11 @@ export function tick(state,input,dt,{population=[]}={}){
   state.time=Math.max(0,state.time-dt);state.radioCooldown=Math.max(0,state.radioCooldown-dt);
   const list=chasers(state);
   // Independent perception; no extra agent reads another's current hidden target.
-  for(const {actor,brain} of list)stepChaser(state,actor,brain,sprint,dt);
+  if(input.opponentVehicle){Object.assign(state.bot,{x:input.opponentVehicle.x,z:input.opponentVehicle.z,heading:input.opponentVehicle.heading||0,speed:Math.abs(input.opponentVehicle.speed||0),walk:0});}
+  else for(const {actor,brain} of list)stepChaser(state,actor,brain,sprint,dt);
   if(list.length>1&&state.radioCooldown<=0){const witness=list.find(c=>c.brain.seen);if(witness){const point=noiseSearchPoint(p);if(point){state.lastReport={...point,age:0};for(const other of list)if(other!==witness&&!other.brain.seen&&other.brain.memory<=0){other.brain.lastKnown={...point};other.brain.memory=1.2;other.brain.source='radio';other.brain.repath=0;}state.radioCooldown=6;}}}
   if(state.lastReport)state.lastReport.age+=dt;
-  const tag=list.find(c=>distance(p,c.actor)<(input.driven?2.15:.8)&&clearLine(p,c.actor));
+  const tag=list.find(c=>distance(p,c.actor)<(input.opponentVehicle&&input.driven?3.25:input.driven?2.15:.8)&&clearLine(p,c.actor));
   if(tag&&!captureProtected(state)){state.status='ended';state.outcome='caught';state.changing=null;}
   else if(state.time<=0){state.status='ended';state.outcome='escaped';state.changing=null;}
  }
