@@ -49,3 +49,10 @@
  #interaction-prompt{bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:32%;right:32%;width:auto;font-size:10px}
 }
 @media(max-height:360px){#vehicle-action{bottom:calc(env(safe-area-inset-bottom,0px) + 174px)}.signals #tactic{display:none}}
+
+/* Vehicle controls: dedicated throttle, reverse and camera mode, independent from steering. */
+.actions #gas{grid-column:2;grid-row:1 / span 2;height:136px;background:#efc36b;color:#15343a;font-size:25px;font-weight:900}
+.actions #reverse{grid-column:3;grid-row:1;height:62px;background:#d1b980;color:#17383f}
+.actions #camera-view{grid-column:3;grid-row:3;height:52px;font-size:11px}
+.actions #gas[hidden],.actions #reverse[hidden],.actions #camera-view[hidden]{display:none!important}
+@media(orientation:portrait) and (max-width:600px){.actions #gas{grid-column:2;grid-row:1 / span 2;height:124px}.actions #reverse{grid-column:1;grid-row:3;height:58px}.actions #camera-view{grid-column:2;grid-row:3;height:58px}}
