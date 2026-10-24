@@ -52,32 +52,95 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Set up Android SDK Platform 35 and Build Tools
-        uses: android-actions/setup-android@v4
+      - name: Initialize diagnostic log directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/chase-am-diagnostics"
+          printf 'workflow_commit=%s\nrequired_game_source=%s\n' "$GITHUB_SHA" "$REQUIRED_SOURCE_COMMIT" \
+            | tee "$RUNNER_TEMP/chase-am-diagnostics/run-metadata.txt"
+
+      - name: Set up Android SDK command-line tools
+        id: android_sdk_setup
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          cmdline-tools-version: '15859902'
+          packages: ''
+
+      - name: Record Android SDK setup diagnostics
+        if: always()
+        shell: bash
+        env:
+          ANDROID_SETUP_OUTCOME: ${{ steps.android_sdk_setup.outcome }}
+        run: |
+          set +e
+          {
+            echo "android_setup_outcome=$ANDROID_SETUP_OUTCOME"
+            echo "runner_os=$RUNNER_OS"
+            echo "java_home=${JAVA_HOME:-unset}"
+            echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+            echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-unset}"
+            echo "--- java ---"
+            command -v java
+            java -version
+            echo "--- sdkmanager ---"
+            command -v sdkmanager
+            sdkmanager --version
+            echo "--- available SDK directory layout ---"
+            for d in "${ANDROID_HOME:-/nonexistent}" "${ANDROID_SDK_ROOT:-/nonexistent}" "$HOME/.android/sdk" "/usr/local/lib/android/sdk"; do
+              if [ -d "$d" ]; then
+                echo "FOUND $d"
+                find "$d/cmdline-tools" "$d/platform-tools" -maxdepth 2 -type f 2>/dev/null | head -40
+              fi
+            done
+          } 2>&1 | tee "$RUNNER_TEMP/chase-am-diagnostics/android-sdk-environment.txt"
+          exit 0
 
       - name: Install exact Android SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+        shell: bash
+        run: |
+          set -o pipefail
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" 2>&1 \
+            | tee "$RUNNER_TEMP/chase-am-diagnostics/sdkmanager-install.log"
 
       - name: Install pinned dependencies cleanly
-        run: npm run setup
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run setup 2>&1 | tee "$RUNNER_TEMP/chase-am-diagnostics/npm-setup.log"
 
       - name: Run complete automated tests
-        run: npm run test:all
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run test:all 2>&1 | tee "$RUNNER_TEMP/chase-am-diagnostics/test-all.log"
 
       - name: Run connected-lab tests
-        run: npm run test:connected
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run test:connected 2>&1 | tee "$RUNNER_TEMP/chase-am-diagnostics/test-connected.log"
 
       - name: Production build
-        run: npm run build
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee "$RUNNER_TEMP/chase-am-diagnostics/build.log"
 
       - name: Prepare the 3D Android asset
-        run: npm run android:prepare:3d
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run android:prepare:3d 2>&1 | tee "$RUNNER_TEMP/chase-am-diagnostics/prepare-android-3d.log"
 
       - name: Build Android debug APK
         working-directory: android
+        shell: bash
         run: |
+          set -o pipefail
           chmod +x gradlew
-          ./gradlew --no-daemon clean assembleDebug
+          ./gradlew --no-daemon clean assembleDebug 2>&1 \
+            | tee "$RUNNER_TEMP/chase-am-diagnostics/gradle-assemble-debug.log"
 
       - name: Validate APK and collect checksums
         shell: bash
@@ -110,6 +173,7 @@ jobs:
           path: |
             ${{ runner.temp }}/CHASE-AM-source-011fc9f.zip
             ${{ runner.temp }}/CHASE-AM-history.bundle
+            ${{ runner.temp }}/chase-am-diagnostics/**
             android/app/build/outputs/apk/**/*.apk
           if-no-files-found: ignore
           retention-days: 14
