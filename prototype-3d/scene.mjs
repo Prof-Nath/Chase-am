@@ -11,7 +11,7 @@ import {DynamicTexture} from '@babylonjs/core/Materials/Textures/dynamicTexture.
 import {TransformNode} from '@babylonjs/core/Meshes/transformNode.js';
 import {Ray} from '@babylonjs/core/Culling/ray.js';
 import {Mesh} from '@babylonjs/core/Meshes/mesh.js';
-import {buildings,interiors,interiorWalls,shop,stalls,props,keke,kekes,hideZones,boxes,bounds,roads,compounds,compoundWalls,compoundGateParts,poles,changingPoints} from './world-data.mjs';
+import {buildings,interiors,interiorWalls,shop,stalls,props,keke,kekes,vehicleCoins,hideZones,boxes,bounds,roads,compounds,compoundWalls,compoundGateParts,poles,changingPoints} from './world-data.mjs';
 import {cameraEnergy} from './feedback.mjs';
 import {safeZones} from './safe-zones.mjs';
 import {createCharacter,animateCharacter,resetCharacter,characterPalettes} from './character.mjs';
@@ -20,7 +20,7 @@ import {ShadowGenerator} from '@babylonjs/core/Lights/Shadows/shadowGenerator.js
 import {loadRiggedHero,selectRiggedHero} from './rigged-character.mjs';
 export {Engine,Vector3};
 export function createWorld(engine,{labels=true}={}){
- const scene=new Scene(engine);scene.clearColor=Color4.FromHexString('#b5d1ddff');scene.fogMode=Scene.FOGMODE_LINEAR;scene.fogStart=48;scene.fogEnd=100;scene.fogColor=Color3.FromHexString('#b5d1dd');
+ const scene=new Scene(engine);scene.clearColor=Color4.FromHexString('#b5d1ddff');scene.fogMode=Scene.FOGMODE_LINEAR;scene.fogStart=55;scene.fogEnd=215;scene.fogColor=Color3.FromHexString('#b5d1dd');
  const light=new HemisphericLight('daylight',new Vector3(.3,1,-.2),scene);light.intensity=.72;const sun=new DirectionalLight('late-afternoon-sun',new Vector3(-.7,-1,.4),scene);sun.intensity=.38;sun.diffuse=new Color3(1,.90,.75);light.groundColor=Color3.FromHexString('#987f65');
  const characterLight=new DirectionalLight('character-key',new Vector3(-.5,-1,-.5),scene);characterLight.intensity=1.3;characterLight.diffuse=new Color3(1,.94,.86);characterLight.includedOnlyMeshes=[];characterLight.setEnabled(false);
  const lightCharacter=rig=>{characterLight.setEnabled(true);characterLight.includedOnlyMeshes.push(...rig.container.meshes);};
@@ -31,10 +31,14 @@ export function createWorld(engine,{labels=true}={}){
  function cylinder(name,x,y,z,height,diameter,color,tessellation=8,parent=null){const m=MeshBuilder.CreateCylinder(name,{height,diameter,tessellation},scene);m.position.set(x,y,z);m.material=material(color);m.parent=parent;if(!parent)statics.push(m);return m;}
  function sign(text,x,y,z,w=5,rotation=0){if(!labels)return;const plane=MeshBuilder.CreatePlane('sign:'+text,{width:w,height:w*.23},scene);plane.position.set(x,y,z);plane.rotation.y=rotation;const t=new DynamicTexture('text:'+text,{width:512,height:128},scene,false);t.drawText(text,null,82,'bold 38px sans-serif','#fff0c9','#245d58',true);const mat=new StandardMaterial('signMaterial',scene);mat.diffuseTexture=t;mat.emissiveColor=new Color3(.5,.5,.5);mat.specularColor=Color3.Black();plane.material=mat;statics.push(plane);return plane;}
  box('earth',0,-.18,0,bounds.x*2+12,.3,bounds.z*2+12,'#b8a17b');
- for(const r of roads){box(r.id,r.x,-.005,r.z,r.w,.04,r.d,'#596364');
+ for(const r of roads){box(r.id,r.x,-.005,r.z,r.w,.04,r.d,r.id==='north-expressway'?'#414c4c':'#596364');
   if(r.d>r.w){for(const side of [-1,1])box('road-verge',r.x+side*(r.w/2+.6),.018,r.z,1.1,.07,r.d,'#c6b18a');
    for(let z=r.z-r.d/2+2;z<r.z+r.d/2;z+=12)box('lane-mark',r.x,.022,z,.12,.012,1.7,'#d8cdb2');}
   else for(let x=r.x-r.w/2+2;x<r.x+r.w/2;x+=12)box('lane-mark',x,.022,r.z,1.7,.012,.12,'#d8cdb2');}
+ // High-speed expressway: separated multi-lane markings, restrained barriers and clear exits.
+ for(const z of [-158,-152,-148,-144,-138])for(let x=-130;x<=130;x+=9)box('expressway-lane-mark',x,.025,z,2.8,.018,.12,z===-148?'#edc965':'#e0e1d1');
+ for(let x=-132;x<=132;x+=6){for(const z of [-160.2,-135.8])box('expressway-barrier',x,.48,z,2.2,.86,.24,'#8e9991');for(const z of [-159.7,-136.3])box('expressway-reflector',x,.82,z,.45,.12,.04,x%12?'#e9d7a4':'#d86f53');}
+ sign('UNITY NORTH FEEDER · EXPRESSWAY AHEAD',0,3.4,-78,11,Math.PI);sign('LAGOS-INSPIRED OUTER EXPRESSWAY',0,3.6,-139,13,Math.PI);
  for(const x of [-4.2,4.2])box('drain-channel',x,.035,0,.22,.045,88,'#746f5f');
  for(const z of [-13,0,8,17,30])for(const x of [-4.2,4.2])box('drain-crossing',x,.075,z,.85,.10,1.25,'#c8bb9e');
  for(const b of buildings){box(b.id,b.x,b.h/2,b.z,b.w,b.h,b.d,b.color,{solid:true});box('plaster-base',b.x,.20,b.z,b.w+.04,.4,b.d+.04,'#8d8b77');
@@ -86,12 +90,12 @@ export function createWorld(engine,{labels=true}={}){
  // Shared keke meshes are driven by match or practice state.
  const kekeModels=[],kekeProxies=[];
  for(const [index,vehicle] of kekes.entries()){
- const k=new TransformNode(index===0?'parked-keke':'parked-keke:bus-stop',scene);k.metadata={parked:true,drivable:false,wheelCount:3};kekeModels.push(k);
- box('keke-lower-body',0,.62,-.15,1.65,.58,1.8,'#efbd34',{parent:k});box('keke-roof',0,1.98,-.05,1.86,.16,2.2,'#263b38',{parent:k});
+ const k=new TransformNode(vehicle.id==='expressway-rival'?'expressway-rival-keke':vehicle.id==='feeder-rank'?'feeder-keke':index===0?'parked-keke':'parked-keke:bus-stop',scene);k.metadata={parked:true,drivable:false,wheelCount:3};kekeModels.push(k);
+ box('keke-lower-body',0,.62,-.15,1.65,.58,1.8,'#efbd34',{parent:k});const roof=box('keke-roof',0,1.98,-.05,1.86,.16,2.2,'#263b38',{parent:k});roof.material.alpha=.62;roof.material.transparencyMode=2;roof.material.needDepthPrePass=true;
  box('keke-rear-seat',0,.99,-.49,1.32,.22,.67,'#385c64',{parent:k});box('keke-seat-back',0,1.32,-.80,1.35,.55,.12,'#385c64',{parent:k});
  box('keke-driver-seat',0,.99,.35,.50,.22,.45,'#303d38',{parent:k});
  for(const x of [-.75,.75])for(const z of [-.9,.88])box('keke-post',x,1.4,z,.075,1.05,.075,'#efbd34',{parent:k});
- box('keke-windscreen',0,1.51,.9,1.38,.72,.055,'#88b3b5',{parent:k});box('keke-front-nose',0,.89,1.01,1.12,.42,.35,'#e8b82d',{parent:k});
+ const glass=box('keke-windscreen',0,1.51,.9,1.38,.72,.055,'#88b3b5',{parent:k});glass.material.alpha=.42;glass.material.transparencyMode=2;box('keke-front-nose',0,.89,1.01,1.12,.42,.35,'#e8b82d',{parent:k});
  box('keke-front-stripe',0,.90,1.20,1.1,.075,.03,'#415e53',{parent:k});
  for(const [x,z] of [[-.79,-.67],[.79,-.67],[0,1.12]]){const wheel=cylinder('keke-wheel',x,.32,z,.23,.64,'#263633',12,k);wheel.rotation.z=Math.PI/2;const hub=cylinder('wheel-hub',x,.32,z,.25,.27,'#a7aca0',10,k);hub.rotation.z=Math.PI/2;}
  box('keke-handle',0,1.24,.68,.63,.06,.08,'#303f39',{parent:k});box('keke-headlamp',0,.98,1.22,.32,.18,.05,'#f6e6b1',{parent:k});
@@ -123,7 +127,7 @@ export function createWorld(engine,{labels=true}={}){
  function updateSafety(state){for(const visual of safeVisuals){visual.ring.setEnabled(!!state.safety?.enabled);visual.rim.setEnabled(!!state.safety?.enabled);visual.beacon.setEnabled(!!state.safety?.enabled);visual.label?.setEnabled(!!state.safety?.enabled);const kind=state.safety?.zone===visual.id?'inside':state.safety?.activeIds.includes(visual.id)&&state.safety?.cooldown<=0&&state.safety?.budget>0&&state.safety?.visits<2?'active':'inactive';if(kind!==visual.last){visual.material.diffuseColor=Color3.FromHexString(kind==='inside'?'#f3dc88':kind==='active'?'#5994b0':'#6a7374');visual.ring.visibility=kind==='inactive'?.35:1;visual.rim.visibility=kind==='inactive'?.25:1;visual.label?.material.diffuseTexture.drawText(kind==='inside'?'SAFE · STAMINA RECOVERING':kind==='active'?'SAFE REST · ENTER GREEN RING':'REST CLOSED · CHECK DIRECTIONS',null,82,'bold 32px sans-serif','#fff0c9',kind==='inactive'?'#505858':'#245d58',true);visual.beacon.visibility=kind==='inactive'?.25:1;if(visual.label)visual.label.visibility=kind==='inactive'?.35:1;visual.last=kind;}}}
  const guideDots=Array.from({length:10},()=>{const dot=MeshBuilder.CreateDisc('safe-route-dot',{radius:.28,tessellation:8},scene);dot.rotation.x=Math.PI/2;dot.material=material('#91eac5');dot.setEnabled(false);return dot;});
  function updateGuidance(guide){for(let i=0;i<guideDots.length;i++){const dot=guideDots[i],point=guide.kind==='route'?guide.path[2+i*2]:null;dot.setEnabled(!!point);if(point){dot.unfreezeWorldMatrix();dot.position.set(point.x,.18,point.z);dot.computeWorldMatrix(true);}}}
- const camera=new FreeCamera('third-person',new Vector3(0,3.8,-21),scene);camera.minZ=.08;camera.maxZ=110;camera.fov=.95;camera.inputs.clear();camera.setTarget(new Vector3(0,1.3,-14));
+ const camera=new FreeCamera('third-person',new Vector3(0,3.8,-21),scene);camera.minZ=.08;camera.maxZ=260;camera.fov=.95;camera.inputs.clear();camera.setTarget(new Vector3(0,1.3,-14));
  // Merge static meshes by material and camera-blocking role to reduce draw calls.
  const groups=new Map();for(const m of statics){if(!m.isVisible)continue;const id=m.material.uniqueId+':'+!!m.metadata?.cameraBlocker;if(!groups.has(id))groups.set(id,[]);groups.get(id).push(m);}
  for(const group of groups.values()){if(group.length<2)continue;const blocker=!!group[0].metadata?.cameraBlocker;const merged=Mesh.MergeMeshes(group,true,true,undefined,false,false);if(merged){merged.metadata={cameraBlocker:blocker};merged.freezeWorldMatrix();}}
@@ -134,9 +138,11 @@ export function createWorld(engine,{labels=true}={}){
  function setQuality(name){shadows.getShadowMap().refreshRate=name==='low'?3:1;shadows.getShadowMap().resize(name==='high'?1024:512);scene.shadowsEnabled=name!=='low';}
  function syncCharacter(person,data,dt=.016){animateCharacter(person,data,dt);}
  function cameraPosition(target,desired){const delta=desired.subtract(target),ray=new Ray(target,delta.normalizeToNew(),delta.length());const hit=scene.pickWithRay(ray,m=>!!m.metadata?.cameraBlocker);return hit?.hit?target.add(ray.direction.scale(Math.max(.6,hit.distance-.25))):desired;}
- function updateCamera(data,yaw,pitch,dt,snap=false,{speed=data.speed||0,reduced=false}={}){const energy=cameraEnergy(speed,reduced);camera.fov=snap?energy.fov:camera.fov+(energy.fov-camera.fov)*(1-Math.exp(-6*dt));const target=new Vector3(data.x,1.4+energy.lift,data.z),length=energy.length,desired=target.add(new Vector3(-Math.sin(yaw)*Math.cos(pitch)*length,Math.sin(pitch)*length,-Math.cos(yaw)*Math.cos(pitch)*length));
+ function updateCamera(data,yaw,pitch,dt,snap=false,{speed=data.speed||0,reduced=false,view='third',heading=yaw}={}){const energy=cameraEnergy(speed,reduced);camera.fov=snap?energy.fov:camera.fov+(energy.fov-camera.fov)*(1-Math.exp(-6*dt));if(view==='cockpit'){const h=heading,origin=new Vector3(data.x-Math.sin(h)*.30,1.48,data.z-Math.cos(h)*.30),look=new Vector3(data.x+Math.sin(h)*10,1.32,data.z+Math.cos(h)*10);camera.position=snap?origin:Vector3.Lerp(camera.position,origin,1-Math.exp(-12*dt));camera.setTarget(look);return;}const target=new Vector3(data.x,1.4+energy.lift,data.z),length=energy.length,desired=target.add(new Vector3(-Math.sin(yaw)*Math.cos(pitch)*length,Math.sin(pitch)*length,-Math.cos(yaw)*Math.cos(pitch)*length));
  const safe=cameraPosition(target,desired);camera.position=snap?safe:Vector3.Lerp(camera.position,safe,1-Math.exp(-8*dt));camera.position=cameraPosition(target,camera.position);camera.setTarget(target);}
+ function setDrivingPose(person,vehicle,enabled){if(!person)return;if(!enabled){if(person._drivingPose){person._drivingPose=false;person.root.position.y=0;person.body.position.y=0;person.body.rotation.set(0,0,0);for(const node of person.joints)node.rotation.set(0,0,0);if(person.rigged?.root){person.rigged.root.position.y=0;person.rigged.root.position.z=0;person.rigged.root.rotation.set(0,0,0);}}return;}person._drivingPose=true;person.root.position.set(vehicle.x,.30,vehicle.z+.06);person.root.rotation.y=vehicle.heading||0;if(person.rigged?.root){person.rigged.root.position.y=-.20;person.rigged.root.position.z=.16;person.rigged.root.rotation.x=.12;}else{person.body.position.y=-.08;person.parts.leftLeg.rotation.x=-1.05;person.parts.rightLeg.rotation.x=-1.05;person.parts.leftKnee.rotation.x=.55;person.parts.rightKnee.rotation.x=.55;person.parts.leftArm.rotation.x=-1.3;person.parts.rightArm.rotation.x=-1.3;person.parts.leftElbow.rotation.x=-.22;person.parts.rightElbow.rotation.x=-.22;person.parts.chest.rotation.x=.10;}}
  function syncVehicles(vehicles=kekes,practice=false){vehicles.forEach((v,i)=>{const model=kekeModels[i],proxy=kekeProxies[i];model.position.set(v.x,0,v.z);model.rotation.y=v.heading||0;model.metadata.drivable=practice;model.metadata.parked=!v.driver;proxy.unfreezeWorldMatrix();proxy.position.x=v.x;proxy.position.z=v.z;proxy.rotation.y=v.heading||0;proxy.computeWorldMatrix(true);});}
  function resetActors(playerData,botData,population=[],extras=[],friends=[]){resetCharacter(player,playerData);resetCharacter(chaser,botData);population.forEach((data,i)=>resetCharacter(npcs[i],data));extras.forEach((data,i)=>resetCharacter(chaserModels[i+1],data));friends.forEach((data,i)=>resetCharacter(runnerModels[i+1],data));}
- return {scene,camera,player,chaser,npcs,kekeModels,syncVehicles,syncCharacter,updateCamera,resetActors,chaserModels,runnerModels,setChaserCount,configureTeam,updateSafety,updateGuidance,loadHero,useHuman,loadCrowd,setQuality};
+ const vehicleCoinModels=vehicleCoins.map(coin=>{const mesh=MeshBuilder.CreateCylinder('vehicle-coin:'+coin.id,{height:.09,diameter:.72,tessellation:12},scene);mesh.position.set(coin.x,.72,coin.z);mesh.rotation.z=Math.PI/2;mesh.material=material('#edc35d');mesh.material.emissiveColor=Color3.FromHexString('#584018');return {id:coin.id,mesh};});function syncVehicleCoins(collected=[]){for(const coin of vehicleCoinModels)coin.mesh.setEnabled(!collected.includes(coin.id));}function animateVehicleCoins(dt){for(const coin of vehicleCoinModels)if(coin.mesh.isEnabled())coin.mesh.rotation.x+=dt*1.8;}
+ return {scene,camera,player,chaser,npcs,kekeModels,syncVehicles,syncCharacter,setDrivingPose,updateCamera,resetActors,syncVehicleCoins,animateVehicleCoins,chaserModels,runnerModels,setChaserCount,configureTeam,updateSafety,updateGuidance,loadHero,useHuman,loadCrowd,setQuality};
 }
