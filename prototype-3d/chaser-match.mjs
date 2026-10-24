@@ -14,9 +14,8 @@ export function tickChaserMatch(g,input,dt,{population=[]}={}){
  const grace=g.grace>0;g.grace=Math.max(0,g.grace-dt);
  advanceRunner(g,input,dt,{population});
  const {runner,simulation}=g.hunt;simulation.elapsed+=dt;
- const ai=runnerInput(simulation,runner,dt,population);
- runner.game.status='running';runner.game.countdown=0;
- advanceRunner(runner.game,ai,dt,{population});
+ if(input.opponentVehicle){Object.assign(g.bot,{x:input.opponentVehicle.x,z:input.opponentVehicle.z,heading:input.opponentVehicle.heading||0,speed:Math.abs(input.opponentVehicle.speed||0),walk:0});}
+ else {const ai=runnerInput(simulation,runner,dt,population);runner.game.status='running';runner.game.countdown=0;advanceRunner(runner.game,ai,dt,{population});}
  g.seen=distance(g.player,g.bot)<22&&clearLine(g.player,g.bot);
  if(!grace){g.time=Math.max(0,g.time-dt);
   // A moving vehicle cannot tag: brake, dismount, and make contact on foot.
