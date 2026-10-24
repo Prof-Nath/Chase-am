@@ -1,0 +1,112 @@
+name: Connected Android owner acceptance build
+
+on:
+  push:
+    branches:
+      - work/final-owner-acceptance-20261022
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chase-am-owner-acceptance
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      REQUIRED_SOURCE_COMMIT: 011fc9f43702f2cb615976dbd2d49f5799005ce6
+    steps:
+      - name: Checkout exact requested source
+        uses: actions/checkout@v4
+        with:
+          ref: 011fc9f43702f2cb615976dbd2d49f5799005ce6
+          fetch-depth: 0
+
+      - name: Confirm source identity and preserve recoverable history
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$REQUIRED_SOURCE_COMMIT"
+          test -z "$(git status --porcelain)"
+          git status --short
+          git log -1 --format='%H%n%P%n%s'
+          git bundle create "$RUNNER_TEMP/CHASE-AM-history.bundle" --all
+          git bundle verify "$RUNNER_TEMP/CHASE-AM-history.bundle"
+          git archive --format=zip --output="$RUNNER_TEMP/CHASE-AM-source-011fc9f.zip" "$REQUIRED_SOURCE_COMMIT"
+          unzip -t "$RUNNER_TEMP/CHASE-AM-source-011fc9f.zip"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up Android SDK Platform 35 and Build Tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install pinned dependencies cleanly
+        run: npm run setup
+
+      - name: Run complete automated tests
+        run: npm run test:all
+
+      - name: Run connected-lab tests
+        run: npm run test:connected
+
+      - name: Production build
+        run: npm run build
+
+      - name: Prepare the 3D Android asset
+        run: npm run android:prepare:3d
+
+      - name: Build Android debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon clean assembleDebug
+
+      - name: Validate APK and collect checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK"
+          mkdir -p "$RUNNER_TEMP/chase-am-delivery"
+          cp "$APK" "$RUNNER_TEMP/chase-am-delivery/CHASE-AM-owner-acceptance.apk"
+          cp "$RUNNER_TEMP/CHASE-AM-source-011fc9f.zip" "$RUNNER_TEMP/chase-am-delivery/"
+          cp "$RUNNER_TEMP/CHASE-AM-history.bundle" "$RUNNER_TEMP/chase-am-delivery/"
+          sha256sum "$RUNNER_TEMP/chase-am-delivery/CHASE-AM-owner-acceptance.apk" "$RUNNER_TEMP/chase-am-delivery/CHASE-AM-source-011fc9f.zip" "$RUNNER_TEMP/chase-am-delivery/CHASE-AM-history.bundle" | tee "$RUNNER_TEMP/chase-am-delivery/SHA256SUMS.txt"
+          file "$RUNNER_TEMP/chase-am-delivery/CHASE-AM-owner-acceptance.apk"
+          unzip -l "$RUNNER_TEMP/chase-am-delivery/CHASE-AM-owner-acceptance.apk"
+
+      - name: Upload APK, exact source archive, history bundle and checksums
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CHASE-AM-owner-acceptance-011fc9f
+          path: ${{ runner.temp }}/chase-am-delivery/*
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload diagnostic logs if build fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CHASE-AM-build-failure-diagnostics
+          path: |
+            ${{ runner.temp }}/CHASE-AM-source-011fc9f.zip
+            ${{ runner.temp }}/CHASE-AM-history.bundle
+            android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: ignore
+          retention-days: 14
