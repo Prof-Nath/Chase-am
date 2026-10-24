@@ -55,6 +55,9 @@ jobs:
       - name: Set up Android SDK Platform 35 and Build Tools
         uses: android-actions/setup-android@v3
 
+      - name: Install exact Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
       - name: Install pinned dependencies cleanly
         run: npm run setup
 
