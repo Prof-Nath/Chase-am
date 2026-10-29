@@ -62,10 +62,29 @@ jobs:
 
       - name: Set up Android SDK command-line tools
         id: android_sdk_setup
+        continue-on-error: true
         uses: android-actions/setup-android@v4.0.4
-        with:
-          cmdline-tools-version: '15859902'
-          packages: ''
+
+      - name: Locate or recover Android SDK tools
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK=""
+          for candidate in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" "/usr/local/lib/android/sdk" "$HOME/.android/sdk"; do
+            if [ -n "$candidate" ] && [ -d "$candidate" ]; then SDK="$candidate"; break; fi
+          done
+          if [ -z "$SDK" ]; then echo "No Android SDK directory found"; exit 1; fi
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "$SDK/platform-tools" >> "$GITHUB_PATH"
+          FOUND="$(find "$SDK/cmdline-tools" -type f -name sdkmanager -print -quit 2>/dev/null || true)"
+          if [ -n "$FOUND" ]; then echo "$(dirname "$FOUND")" >> "$GITHUB_PATH"; fi
+          {
+            echo "setup_action_outcome=${{ steps.android_sdk_setup.outcome }}"
+            echo "selected_sdk=$SDK"
+            find "$SDK" -maxdepth 3 \( -name sdkmanager -o -name android.jar -o -name apksigner \) -print 2>/dev/null | head -80
+          } | tee "$RUNNER_TEMP/chase-am-diagnostics/android-sdk-environment.txt"
 
       - name: Record Android SDK setup diagnostics
         if: always()
@@ -100,7 +119,9 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" 2>&1 \
+          command -v sdkmanager
+          yes | sdkmanager --licenses 2>&1 | tee "$RUNNER_TEMP/chase-am-diagnostics/sdk-licenses.log" || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" 2>&1 \
             | tee "$RUNNER_TEMP/chase-am-diagnostics/sdkmanager-install.log"
 
       - name: Install pinned dependencies cleanly
