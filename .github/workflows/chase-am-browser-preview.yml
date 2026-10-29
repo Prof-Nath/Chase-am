@@ -1,0 +1,73 @@
+name: CHASE AM browser preview
+
+on:
+  push:
+    branches:
+      - work/final-owner-acceptance-20261022
+    paths:
+      - 'prototype-3d/**'
+      - 'scripts/build-3d.cjs'
+      - 'scripts/bundle-options.cjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/chase-am-browser-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chase-am-browser-preview
+  cancel-in-progress: false
+
+jobs:
+  build-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout the owner-acceptance branch
+        uses: actions/checkout@v4
+        with:
+          ref: work/final-owner-acceptance-20261022
+          fetch-depth: 1
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install pinned dependencies
+        run: npm ci
+
+      - name: Run 3D prototype tests
+        run: npm run test:3d
+
+      - name: Build standalone browser preview
+        run: npm run build:3d
+
+      - name: Verify standalone preview output
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/CHASE-AM-3D-Prototype.html
+          grep -q '<canvas' dist/CHASE-AM-3D-Prototype.html
+          grep -q 'game-3d' dist/CHASE-AM-3D-Prototype.html
+          mkdir -p dist/browser-preview
+          cp dist/CHASE-AM-3D-Prototype.html dist/browser-preview/index.html
+          cat > dist/browser-preview/README.txt <<'EOF'
+CHASE AM! — standalone browser preview
+Built from branch: work/final-owner-acceptance-20261022
+Source checkpoint: 011fc9f43702f2cb615976dbd2d49f5799005ce6
+
+Open index.html in a WebGL-capable browser. If opening as a local file is blocked,
+serve this folder with a local HTTP server. This is a preview artifact, not an APK.
+EOF
+
+      - name: Upload private-run preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CHASE-AM-browser-preview-${{ github.sha }}
+          path: dist/browser-preview/
+          if-no-files-found: error
+          retention-days: 14
