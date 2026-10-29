@@ -52,7 +52,8 @@ jobs:
           set -euo pipefail
           test -s dist/CHASE-AM-3D-Prototype.html
           grep -q '<canvas' dist/CHASE-AM-3D-Prototype.html
-          grep -q 'game-3d' dist/CHASE-AM-3D-Prototype.html
+          grep -q 'id="world"' dist/CHASE-AM-3D-Prototype.html
+          grep -q 'vehicle-action' dist/CHASE-AM-3D-Prototype.html
           mkdir -p dist/browser-preview
           cp dist/CHASE-AM-3D-Prototype.html dist/browser-preview/index.html
           cat > dist/browser-preview/README.txt <<'EOF'
