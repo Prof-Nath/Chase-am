@@ -1,0 +1,73 @@
+[
+  {
+    "name": "Start a chase and win by reaching the safe zone",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "start game",
+      "keyboard movement",
+      "AI chaser",
+      "safe-zone win state",
+      "score tracking"
+    ],
+    "description": "Verifies the core chase can be started and a player can win by reaching the marked safe zone.",
+    "steps": [
+      "Press START CHASE",
+      "Use W, A, S, D or arrow keys to move the blue runner",
+      "Move into the green SAFE ZONE before the chaser catches the runner"
+    ],
+    "expected": "The game starts, the runner responds to keyboard movement, and reaching the safe zone displays the escape result and score."
+  },
+  {
+    "name": "Sprint drains stamina and stamina recovers",
+    "viewport": "desktop",
+    "covers": ["sprint control", "stamina meter"],
+    "description": "Verifies holding Shift makes sprint available and stamina visibly changes during play.",
+    "steps": [
+      "Start a chase",
+      "Hold Shift while moving with a direction key",
+      "Release Shift and continue moving"
+    ],
+    "expected": "The stamina meter decreases while sprinting and recovers after sprinting stops."
+  },
+  {
+    "name": "Chaser contact produces a loss and allows restart",
+    "viewport": "desktop",
+    "covers": ["AI chase behavior", "lose state", "restart"],
+    "description": "Verifies the chaser can catch the runner and a new round can be started.",
+    "steps": [
+      "Start a chase",
+      "Remain near the starting position and allow the chaser to approach",
+      "When caught, press PLAY AGAIN"
+    ],
+    "expected": "A caught result is displayed and PLAY AGAIN resets the runner, chaser, timer, stamina, and score."
+  },
+  {
+    "name": "Mobile touch movement and sprint",
+    "viewport": "mobile",
+    "covers": [
+      "mobile touch controls",
+      "mobile responsive layout",
+      "touch sprint"
+    ],
+    "description": "Verifies the mobile movement pad and sprint button control the runner without a keyboard.",
+    "steps": [
+      "Open the game at a mobile viewport",
+      "Start a chase and press and hold a directional touch control",
+      "Press and hold SPRINT, then release both controls"
+    ],
+    "expected": "The runner moves in the selected direction, sprinting consumes stamina, and the touch controls remain usable on the mobile layout."
+  },
+  {
+    "name": "Timer expiry ends the round safely",
+    "viewport": "desktop",
+    "covers": ["countdown timer", "timer win state", "score tracking"],
+    "description": "Verifies the countdown reaches zero and ends the round without requiring safe-zone contact.",
+    "steps": [
+      "Start a chase",
+      "Avoid the chaser and stay outside the safe zone until the timer expires",
+      "Review the result screen"
+    ],
+    "expected": "The countdown ends the round with a win result and a score is shown."
+  }
+]
