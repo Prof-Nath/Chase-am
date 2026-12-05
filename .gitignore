@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Local environment files (keep placeholders safe to commit)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local tooling and caches
+.vite/
+.cache/
+.wrangler/
+.DS_Store
+Thumbs.db
+
+# Editor and operating-system files
+.idea/
+.vscode/*
+!.vscode/extensions.json
